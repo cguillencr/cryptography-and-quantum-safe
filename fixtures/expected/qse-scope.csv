@@ -1,2 +1,2 @@
 asset_id,repository,revision,language,compatibility
-api,fixtures/java,demo,Java,confirmar
+api,fixtures/python,demo,Python,confirm support

@@ -1,22 +1,22 @@
 # quantum-safe-discovery
 
-Abrí la raíz del proyecto en Bob y comenzá una sesión nueva. [Documentación de skills de Bob](https://bob.ibm.com/docs/shell/features/skills). Para reutilizarlo copiá esta carpeta completa a .bob/skills/ del proyecto de destino. Para probar otros clientes usá .agents/skills/ o .claude/skills/ respectivamente. La integración interactiva en cada cliente queda pendiente de validación.
+Open the project root in Bob and start a new session. See [Bob skills](https://bob.ibm.com/docs/shell/features/skills). Copy this directory into .bob/skills/ to reuse it. For other clients try .agents/skills/ or .claude/skills/. Interactive compatibility remains unverified.
 
-Pedí «Prepará el alcance de Quantum Safe para una API ficticia» o «Resume the cryptographic inventory interview». El modelo dirige la entrevista. El script local solo valida, guarda y exporta registros. Usá únicamente entradas previamente saneadas. No hay detector automático de secretos. El script no requiere red y el asistente sigue sujeto a las condiciones de procesamiento del cliente de IA.
+Ask “Scope a quantum-safe review for a fictional API” or “Resume the cryptographic inventory interview.” The assistant conducts the [IBM-based checklist](references/source-map.md). The local utility validates, persists and exports records. Use sanitized inputs only. There is no automatic secret detector. The utility works offline. The AI client follows its own data processing rules.
 
-## Operación
+## Operations
 
-Desde la raíz definí S como en la [guía rápida](../../../README.md). Ejecutá python3 "$S" seguido de una operación e ID. El ID admite letras ASCII, números, guion y guion bajo.
+Set S as shown in the [quick start](../../../README.md). Run python3 "$S" followed by an operation and an ID containing ASCII letters, digits, underscores or hyphens.
 
-- init caso crea assessments/caso/state.json y rechaza IDs existentes. --demo carga datos ficticios.
-- resume caso muestra alcance, pendientes y próxima pregunta. Leé también state.json para recuperar el detalle.
-- save caso recibe el JSON completo por stdin conservando updated_at de la última lectura. Ejemplo local tras editar una copia saneada fuera del repositorio, python3 "$S" save caso < /ruta/privada/revision.json. Evitá ediciones concurrentes.
-- validate caso comprueba catálogo, referencias y evidencia. export caso regenera solo las salidas derivadas. Reservá este directorio para el script. Código 0 indica éxito, 1 error de datos o archivo, 2 argumentos inválidos.
+- init case1 creates assessments/case1/state.json and rejects existing IDs. Add --demo for synthetic data.
+- resume case1 displays scope, gaps and next question. Read state.json for details.
+- save case1 reads full JSON from stdin. Keep updated_at from the latest read. Example after editing a sanitized copy outside the repository, python3 "$S" save case1 < /private/path/revision.json. Avoid concurrent edits.
+- validate case1 checks catalog, references and evidence. export case1 regenerates derived files. Reserve the output directory for this utility. Exit codes are 0 for success, 1 for data or file errors and 2 for invalid arguments.
 
-## Registro v1
+## Schema v1
 
-Ver [ejemplo completo](../../../fixtures/expected/state.json). Campos de texto salvo indicación. Fechas AAAA-MM-DD y updated_at ISO UTC. assessment incluye scope, environments y exclusions (listas de alias para los dos últimos), language es/en, status active/paused/complete, domains pending/reviewed/excluded con reasons por exclusión y next_question_id o null. history conserva fecha, ID, referencia previa y motivo de corrección.
+See the [complete example](../../../fixtures/expected/state.json). Fields are strings unless stated otherwise. Dates use YYYY-MM-DD and updated_at uses UTC ISO format. assessment includes scope, environments and exclusions (the last two are lists), language en by default with legacy es accepted, status active/paused/complete, domains pending/reviewed/excluded with reasons for exclusions, and next_question_id or null. history holds date, ID, previous reference and correction reason.
 
-assets usa asset_id único incluyendo el entorno si se repite el componente. scope_status in/excluded, review_status pending/partial/complete. source_refs y routes son listas. Para QSE agregar repository, revision, language y compatibility. dependencies vincula dos IDs por finalidad. uses contiene una lista answers por operación. evidence_status admite verified con reviewed booleano verdadero, fecha y fuente, declared, conflicting con lista de fuentes, unknown con valor null y not_applicable con motivo. Para unknown o conflicting abrir una acción open con el ID de pregunta en gap y el mismo activo. Cerrar como closed al resolver. Responsable desconocido queda por asignar.
+Use a unique asset_id per environment. scope_status is in/excluded. review_status is pending/partial/complete. source_refs and routes are lists. For Explorer include repository, revision, language and compatibility. dependencies links two IDs by purpose. Each use has an answers list. evidence_status accepts verified with reviewed set to true, a date and source, declared, conflicting with multiple sources, unknown with a null value, or not_applicable with a reason. For unknown or conflicting answers add an open action with the question ID in gap and the same asset. Set status to closed after resolution. Mark missing owners as unassigned.
 
-Se cuentan 35 campos por uso conocido, incluidos pendientes salvo omisiones justificadas. Una entrevista completa exige un uso registrado, todas sus preguntas tratadas y revisión complete. Si aún no se identificaron usos, la cobertura de evidencia puede subestimar el trabajo restante. N/D indica denominador cero. La revisión de suficiencia de fuentes y motivos es humana.
+Evidence coverage counts verified answers over 35 fields per known use including pending fields, less justified exclusions. Interview coverage counts complete in-scope assets over known in-scope assets. Completion requires at least one use, every question addressed and review_status complete. Undiscovered uses can understate remaining work. N/A indicates a zero denominator. Review evidence and exclusion reasons manually.

@@ -1,18 +1,23 @@
-# Quantum Safe Lab
+# IBM Quantum Safe Lab
 
-Guía independiente en español para preparar una primera evaluación de criptografía poscuántica (PQC). El caso ficticio sigue una API que valida firmas, un emisor externo y una VPN. Se puede practicar sin hardware cuántico.
+An independent field guide to post-quantum cryptography (PQC) consulting. Follow a fictional API, an external identity provider and a managed VPN from the first interview to a proposed review plan. No quantum hardware is required.
 
-| Recorrido | Resultado |
+| Start here | Outcome |
 |---|---|
-| [Mapa de IBM Quantum](docs/productos.md) | Distinguir productos, canales de distribución y responsabilidades |
-| [Formación en ocho semanas](docs/plan.md) | Preparar una propuesta de migración defendible |
-| [Diagnóstico de activos y bibliotecas](docs/diagnostico.md) | Relacionar inventario, evidencia y responsables |
-| [Skill de Bob](.bob/skills/quantum-safe-discovery/README.md) | Entrevistar y exportar un alcance |
-| [Explorer en macOS](docs/explorer.md) | Plan para obtener un primer inventario local |
+| [IBM Quantum offerings](docs/products.md) | Choose an access plan, software package or service |
+| [Eight-week learning plan](docs/plan.md) | Prepare and defend a migration proposal |
+| [IBM inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) | Map asset categories to interview questions |
+| [Asset and library assessment](docs/assessment.md) | Reconcile components, evidence and owners |
+| [Bob skill](.bob/skills/quantum-safe-discovery/README.md) | Run an interview and export its scope |
+| [Explorer on macOS](docs/explorer.md) | Review a Python signature verifier locally |
 
-## Práctica de cinco minutos
+## Inventory baseline
 
-Desde la raíz, con Python 3.10 o posterior y sin paquetes adicionales, ejecutá una vez la inicialización. Usá otro ID si ya existe demo.
+Start with [IBM Redbooks, *Transitioning to Quantum-Safe Cryptography on IBM Z*, chapter 2](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36). The inventory overview identifies what to examine. [Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37) suggests what to ask. This project extends that IBM Z guidance to hybrid environments.
+
+## Five-minute demo
+
+Run these commands from the repository root with Python 3.10 or later. The interview utility uses the standard library. For the optional signature test, install the [fixture dependencies](docs/explorer.md). Use a new ID if demo already exists.
 
 ~~~sh
 S=.bob/skills/quantum-safe-discovery/scripts/assessment.py
@@ -24,4 +29,6 @@ cat assessments/demo/summary.md
 python3 -m unittest discover -s tests -v
 ~~~
 
-Compará el informe con [el resultado de referencia](fixtures/expected/summary.md). Revisá por qué solo la API aparece en qse-scope.csv. El inventario de entrevista y el CBOM generado por Explorer son entregables distintos. Guardá cualquier evidencia real en un espacio autorizado fuera de Git. Este repositorio contiene únicamente ejemplos sintéticos y enlaces públicos.
+Compare the report with the [expected output](fixtures/expected/summary.md). Only the API has source available for Explorer. The other assets require configuration and vendor reviews. The interview inventory is separate from a scanner-generated cryptography bill of materials (CBOM).
+
+Keep sensitive evidence outside Git in approved storage. Use synthetic examples in commits. Maintain documentation, source, tests, fixtures and commit messages in English.

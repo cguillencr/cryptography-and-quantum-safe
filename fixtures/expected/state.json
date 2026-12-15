@@ -2,12 +2,12 @@
   "assessment": {
     "id": "demo",
     "schema_version": 1,
-    "scope": "API de personal ficticia",
+    "scope": "Synthetic personnel API",
     "environments": [
       "lab"
     ],
     "exclusions": [],
-    "language": "es",
+    "language": "en",
     "updated_at": "2026-01-01T00:00:00+00:00",
     "domains": {
       "D01": "reviewed",
@@ -40,10 +40,10 @@
       ],
       "review_status": "partial",
       "priority": "pending",
-      "repository": "fixtures/java",
+      "repository": "fixtures/python",
       "revision": "demo",
-      "language": "Java",
-      "compatibility": "confirmar"
+      "language": "Python",
+      "compatibility": "confirm support"
     },
     {
       "asset_id": "idp",
@@ -86,14 +86,14 @@
     {
       "from_id": "api",
       "to_id": "idp",
-      "purpose": "emisión",
+      "purpose": "issuance",
       "operator": "idp",
       "evidence_ref": "demo"
     },
     {
       "from_id": "api",
       "to_id": "vpn",
-      "purpose": "transporte",
+      "purpose": "transport",
       "operator": "vpn",
       "evidence_ref": "demo"
     }
@@ -102,48 +102,48 @@
     {
       "use_id": "api",
       "asset_id": "api",
-      "purpose": "verificación",
+      "purpose": "verification",
       "answers": [
         {
           "question_id": "Q03.01",
-          "value": "SHA256withRSA",
+          "value": "RSA PKCS#1 v1.5 with SHA-256",
           "evidence_status": "verified",
-          "source_ref": "demo-Firma.java",
+          "source_ref": "fixtures/python/signature.py",
           "observed_at": "2026-01-01",
           "reviewed": true,
-          "reason": "ejemplo ficticio"
+          "reason": "synthetic example"
         }
       ]
     },
     {
       "use_id": "idp",
       "asset_id": "idp",
-      "purpose": "firma",
+      "purpose": "signing",
       "answers": [
         {
           "question_id": "Q03.01",
           "value": "RSA",
           "evidence_status": "declared",
-          "source_ref": "demo-entrevista",
+          "source_ref": "demo-interview",
           "observed_at": "2026-01-01",
           "reviewed": false,
-          "reason": "ejemplo ficticio"
+          "reason": "synthetic example"
         }
       ]
     },
     {
       "use_id": "vpn",
       "asset_id": "vpn",
-      "purpose": "intercambio",
+      "purpose": "key exchange",
       "answers": [
         {
           "question_id": "Q03.01",
           "value": null,
           "evidence_status": "unknown",
-          "source_ref": "demo-entrevista",
+          "source_ref": "demo-interview",
           "observed_at": "2026-01-01",
           "reviewed": false,
-          "reason": "ejemplo ficticio"
+          "reason": "synthetic example"
         }
       ]
     }
@@ -153,7 +153,7 @@
       "action_id": "A1",
       "asset_id": "vpn",
       "gap": "Q03.01",
-      "next_step": "Solicitar perfil redactado",
+      "next_step": "Request redacted profile",
       "owner_team": "network",
       "status": "open"
     }

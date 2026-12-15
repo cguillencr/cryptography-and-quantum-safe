@@ -24,7 +24,7 @@ class TestLab(unittest.TestCase):
     def test_metrics(self):
         self.assertEqual(m.ratio(2,3),'2/3 (66.7 %)')
         self.assertEqual(m.ratio(4,8),'4/8 (50.0 %)')
-        self.assertIn('N/D',m.report(m.fresh('x',False))[0])
+        self.assertIn('N/A',m.report(m.fresh('x',False))[0])
 
     def test_exports(self):
         with tempfile.TemporaryDirectory() as tmp:

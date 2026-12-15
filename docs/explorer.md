@@ -1,20 +1,32 @@
-# Primer laboratorio local de IBM Quantum Safe Explorer 2.x
+# IBM Quantum Safe Explorer 2.x on macOS
 
-Plan para macOS. Usá solo la muestra Java. No se incluyen binarios, licencias ni resultados simulados de Explorer.
+This lab uses only the synthetic Python fixture. It includes no IBM binaries, licenses or simulated Explorer output.
 
-1. **Comprobar equipo.** Revisá [requisitos de la versión](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=quantum-safe-explorer-overview). La ficha 2.x cita un mínimo de 8 núcleos y 16 GB de RAM. Verificá versión de macOS, arquitectura y requisitos de Java de tu paquete. Desde Terminal podés consultar `sw_vers`, `uname -m`, `sysctl -n hw.physicalcpu` y `sysctl -n hw.memsize` (bytes).
-2. **Obtener el paquete.** Desde [Passport Advantage según IBM](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=installing-uninstalling-quantum-safe-explorer) descargá la versión autorizada. Si no tenés acceso, solicitá habilitación al administrador y practicá con la revisión documental. Para actualizar, consultá las instrucciones de desinstalación previa.
-3. **Probar la CLI.** Desde la raíz del repo guardá la ruta de la muestra con el primer comando. Extraé el ZIP de la CLI fuera del repositorio, manteniendo sus dependencias juntas. En la misma terminal entrá en la carpeta de cli.sh. Revisá la licencia al primer uso. Comprobá en la ayuda que tu versión admite los parámetros del ejemplo antes del último comando.
+## Prepare the Python example
+
+Run from the repository root. The signature test generates a temporary in-memory key and checks both the original and a changed message.
 
 ~~~sh
-MUESTRA="$PWD/fixtures/java"
-# Cambiá esta ruta por el directorio extraído
-cd "/ruta/local/de/la/cli" || exit 1
-./cli.sh -h
-./cli.sh -i "$MUESTRA" -l .java
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r fixtures/python/requirements.txt
+python -m unittest discover -s tests -v
+SAMPLE="$PWD/fixtures/python"
+MODULES="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
 ~~~
 
-4. **Validar.** Localizá el informe indicado por la CLI y la opción de CBOM de la versión instalada. Registrá versión, alcance, archivos procesados y errores. Buscá la referencia a Signature y SHA256withRSA de Firma.java. Si falta, revisá ruta, filtros, compatibilidad y classpath antes de concluir. Guardá resultados fuera de Git.
-5. **Opcional en VS Code.** Seguí el instalador macOS de IBM para los componentes locales. En Extensions → Install from VSIX seleccioná quantum-safe-explorer.vsix del paquete. Abrí solo fixtures/java y compará con la CLI. Para retirar el laboratorio usá el desinstalador de la versión y eliminá la extensión desde VS Code.
+## Install and run Explorer
 
-Referencias de IBM para [CLI](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=cli-using-quantum-safe-explorer), [parámetros de ejemplo](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=integration-cli-scan-jenkins-file-sample) y [VSIX](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=installing-uninstalling-quantum-safe-explorer-visual-studio-code-extension). Comandos de referencia pendientes de validar con el paquete licenciado.
+1. Check [version requirements](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=quantum-safe-explorer-overview). The 2.x overview lists at least 8 CPU cores and 16 GB RAM. Check the supported macOS release, architecture and runtime prerequisites using the package documentation. Use sw_vers, uname -m, sysctl -n hw.physicalcpu and sysctl -n hw.memsize (bytes).
+2. Obtain the authorized package through [Passport Advantage](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=installing-uninstalling-quantum-safe-explorer). For upgrades review removal instructions first. Without entitlement, complete the [manual review](assessment.md) and record the scan as pending.
+3. Extract the CLI archive outside the repository with its dependencies together. In the same terminal, change into the directory containing cli.sh. Review the license at first use and check local help before running the [IBM Python scan procedure](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=scanning-steps-python-code).
+
+~~~sh
+bash cli.sh -h
+bash cli.sh -i "$SAMPLE" -l .py -da -py_module_path "$MODULES"
+~~~
+
+4. Locate the report and CBOM option for the installed version. Record tool version, processed files, scope and errors. Compare findings against RSA verification, PKCS #1 v1.5 padding and SHA-256 in signature.py. If an operation is missing, check filters, library coverage and module resolution. Save outputs outside Git.
+5. Optionally install the macOS components and select Extensions → Install from VSIX in VS Code. Choose quantum-safe-explorer.vsix from the package. Open only fixtures/python and compare results. Remove the extension and use the matching IBM uninstaller to retire the lab.
+
+See [CLI setup](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=cli-using-quantum-safe-explorer) and [VSIX setup](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=installing-uninstalling-quantum-safe-explorer-visual-studio-code-extension). The licensed scan remains unverified in this lab.

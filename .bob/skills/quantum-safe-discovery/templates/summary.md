@@ -1,4 +1,4 @@
-# Evaluación preliminar
+# Preliminary assessment
 
 {scope} · {updated_at}
 
@@ -6,4 +6,4 @@
 
 {detail}
 
-Revisar exclusiones y responsables. Consultar follow-ups.csv. La cobertura mide documentación del alcance conocido y no garantiza seguridad.
+Review exclusions and owners. See follow-ups.csv. Coverage measures documentation of known scope and cannot establish security.

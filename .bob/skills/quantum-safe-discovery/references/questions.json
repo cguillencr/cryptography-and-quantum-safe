@@ -2,431 +2,388 @@
   {
     "id": "D01",
     "source": "extension",
-    "domain": "Aplicaciones",
-    "prompt_es": "¿Qué servicios y procesos por lotes intervienen?",
+    "domain": "Applications",
     "prompt_en": "Which services or batch jobs participate?",
     "applies_when": "always",
     "output_field": "D01",
-    "follow_up": "Si hay código propio, vinculá repositorio, versión desplegada y lenguaje."
+    "follow_up": "For owned code, record repository, deployed revision and language."
   },
   {
     "id": "D02",
     "source": "extension",
-    "domain": "Redes internas",
-    "prompt_es": "¿Dónde termina cada conexión protegida?",
+    "domain": "Internal networks",
     "prompt_en": "Where does each protected link terminate?",
     "applies_when": "always",
     "output_field": "D02",
-    "follow_up": "Si hay VPN, balanceador, mTLS o Wi-Fi empresarial, separá tramos, extremos y operador."
+    "follow_up": "For VPN, mTLS, load balancers or enterprise Wi-Fi, identify each segment, endpoint and operator."
   },
   {
     "id": "D03",
     "source": "extension",
-    "domain": "Identidad",
-    "prompt_es": "¿Quién emite y quién valida las credenciales?",
+    "domain": "Identity",
     "prompt_en": "Who issues and validates credentials?",
     "applies_when": "always",
     "output_field": "D03",
-    "follow_up": "Si hay JWT o SAML, distinguí firma de token y protección del canal."
+    "follow_up": "For JWT or SAML, distinguish token signing from channel protection. Identify authorized roles."
   },
   {
     "id": "D04",
     "source": "extension",
-    "domain": "Infraestructura",
-    "prompt_es": "¿Qué nube, equipos, contenedores o sistemas heredados sostienen el servicio?",
+    "domain": "Infrastructure",
     "prompt_en": "What infrastructure supports the service?",
     "applies_when": "always",
     "output_field": "D04",
-    "follow_up": "Si hay imágenes, buscá correspondencia documental con el build."
+    "follow_up": "Link images to builds. Check firmware, operating systems, virtualization, TPMs and enclaves."
   },
   {
     "id": "D05",
     "source": "extension",
-    "domain": "Datos",
-    "prompt_es": "¿Qué datos se conservan y por cuánto tiempo?",
+    "domain": "Data",
     "prompt_en": "How long must data remain confidential?",
     "applies_when": "always",
     "output_field": "D05",
-    "follow_up": "Incluí réplicas, archivos, copias y recuperación. Diferenciá retención y plazo de confidencialidad."
+    "follow_up": "Include replicas, archives, backups and recovery. Separate retention from confidentiality lifetime."
   },
   {
     "id": "D06",
     "source": "extension",
-    "domain": "Llaves y certificados",
-    "prompt_es": "¿Quién emite, custodia y rota las llaves?",
+    "domain": "Keys and certificates",
     "prompt_en": "Who manages keys and certificates?",
     "applies_when": "always",
     "output_field": "D06",
-    "follow_up": "Si hay KMS, HSM o PKI, registrá dependencias de protección y renovación."
+    "follow_up": "For PKI, KMS or HSM, document issuer, expiry, revocation, key protection, renewal and access."
   },
   {
     "id": "D07",
     "source": "extension",
-    "domain": "Entrega de software",
-    "prompt_es": "¿Qué artefactos se firman y dónde se verifican?",
+    "domain": "Software delivery",
     "prompt_en": "Which artifacts are signed?",
     "applies_when": "always",
     "output_field": "D07",
-    "follow_up": "Incluí imágenes, paquetes y firmware cuando apliquen."
+    "follow_up": "Check images, packages, firmware and audit records for signing and verification."
   },
   {
     "id": "D08",
     "source": "extension",
-    "domain": "Terceros y dispositivos",
-    "prompt_es": "¿Qué SaaS, socios, dispositivos o servicios gestionados quedan fuera del control directo?",
+    "domain": "Third parties and devices",
     "prompt_en": "Which third parties or devices are involved?",
     "applies_when": "always",
     "output_field": "D08",
-    "follow_up": "Solicitá documentación y responsable del seguimiento."
+    "follow_up": "For SaaS, partners or managed devices, request documentation and a follow-up owner."
   },
   {
     "id": "Q01.01",
     "source": "table-2-3",
     "domain": "Q01",
-    "prompt_es": "¿Qué se conoce sobre componente?",
     "prompt_en": "What is known about component?",
     "applies_when": "always",
     "output_field": "Q01.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q01.02",
     "source": "table-2-3",
     "domain": "Q01",
-    "prompt_es": "¿Qué se conoce sobre función?",
     "prompt_en": "What is known about function?",
     "applies_when": "always",
     "output_field": "Q01.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q01.03",
     "source": "table-2-3",
     "domain": "Q01",
-    "prompt_es": "¿Qué se conoce sobre equipo?",
     "prompt_en": "What is known about team?",
     "applies_when": "always",
     "output_field": "Q01.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q01.04",
     "source": "table-2-3",
     "domain": "Q01",
-    "prompt_es": "¿Qué se conoce sobre canal del equipo?",
     "prompt_en": "What is known about team channel?",
     "applies_when": "always",
     "output_field": "Q01.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q02.01",
     "source": "table-2-3",
     "domain": "Q02",
-    "prompt_es": "¿Qué se conoce sobre algoritmo simétrico?",
     "prompt_en": "What is known about symmetric algorithm?",
     "applies_when": "symmetric",
     "output_field": "Q02.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q02.02",
     "source": "table-2-3",
     "domain": "Q02",
-    "prompt_es": "¿Qué se conoce sobre operación?",
     "prompt_en": "What is known about operation?",
     "applies_when": "symmetric",
     "output_field": "Q02.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q02.03",
     "source": "table-2-3",
     "domain": "Q02",
-    "prompt_es": "¿Qué se conoce sobre bits de clave?",
     "prompt_en": "What is known about key bits?",
     "applies_when": "symmetric",
     "output_field": "Q02.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q02.04",
     "source": "table-2-3",
     "domain": "Q02",
-    "prompt_es": "¿Qué se conoce sobre vigencia del secreto?",
     "prompt_en": "What is known about secrecy lifetime?",
     "applies_when": "symmetric",
     "output_field": "Q02.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q02.05",
     "source": "table-2-3",
     "domain": "Q02",
-    "prompt_es": "¿Qué se conoce sobre sensibilidad?",
     "prompt_en": "What is known about sensitivity?",
     "applies_when": "symmetric",
     "output_field": "Q02.05",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q03.01",
     "source": "table-2-3",
     "domain": "Q03",
-    "prompt_es": "¿Qué se conoce sobre algoritmo asimétrico?",
     "prompt_en": "What is known about asymmetric algorithm?",
     "applies_when": "asymmetric",
     "output_field": "Q03.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q03.02",
     "source": "table-2-3",
     "domain": "Q03",
-    "prompt_es": "¿Qué se conoce sobre finalidad?",
     "prompt_en": "What is known about purpose?",
     "applies_when": "asymmetric",
     "output_field": "Q03.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q03.03",
     "source": "table-2-3",
     "domain": "Q03",
-    "prompt_es": "¿Qué se conoce sobre protocolo?",
     "prompt_en": "What is known about protocol?",
     "applies_when": "asymmetric",
     "output_field": "Q03.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q03.04",
     "source": "table-2-3",
     "domain": "Q03",
-    "prompt_es": "¿Qué se conoce sobre tamaño de clave?",
     "prompt_en": "What is known about key size?",
     "applies_when": "asymmetric",
     "output_field": "Q03.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q04.01",
     "source": "table-2-3",
     "domain": "Q04",
-    "prompt_es": "¿Qué se conoce sobre hash?",
     "prompt_en": "What is known about hash?",
     "applies_when": "hash",
     "output_field": "Q04.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q04.02",
     "source": "table-2-3",
     "domain": "Q04",
-    "prompt_es": "¿Qué se conoce sobre bits de resumen?",
     "prompt_en": "What is known about digest bits?",
     "applies_when": "hash",
     "output_field": "Q04.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.01",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre proveedor?",
     "prompt_en": "What is known about provider?",
     "applies_when": "always",
     "output_field": "Q05.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.02",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre versión?",
     "prompt_en": "What is known about version?",
     "applies_when": "always",
     "output_field": "Q05.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.03",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre fabricante?",
     "prompt_en": "What is known about vendor?",
     "applies_when": "always",
     "output_field": "Q05.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.04",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre aprovisionamiento?",
     "prompt_en": "What is known about provisioning?",
     "applies_when": "always",
     "output_field": "Q05.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.05",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre hardware o software?",
     "prompt_en": "What is known about hardware or software?",
     "applies_when": "always",
     "output_field": "Q05.05",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q05.06",
     "source": "table-2-3",
     "domain": "Q05",
-    "prompt_es": "¿Qué se conoce sobre actualización?",
     "prompt_en": "What is known about update process?",
     "applies_when": "always",
     "output_field": "Q05.06",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q06.01",
     "source": "table-2-3",
     "domain": "Q06",
-    "prompt_es": "¿Qué se conoce sobre control de extremos?",
     "prompt_en": "What is known about endpoint control?",
     "applies_when": "always",
     "output_field": "Q06.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q06.02",
     "source": "table-2-3",
     "domain": "Q06",
-    "prompt_es": "¿Qué se conoce sobre socios?",
     "prompt_en": "What is known about partners?",
     "applies_when": "always",
     "output_field": "Q06.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q06.03",
     "source": "table-2-3",
     "domain": "Q06",
-    "prompt_es": "¿Qué se conoce sobre dependencia interna o externa?",
     "prompt_en": "What is known about internal or external dependency?",
     "applies_when": "always",
     "output_field": "Q06.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.01",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre reglas de selección?",
     "prompt_en": "What is known about selection rules?",
     "applies_when": "always",
     "output_field": "Q07.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.02",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre normativa?",
     "prompt_en": "What is known about standards?",
     "applies_when": "always",
     "output_field": "Q07.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.03",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre referencia de configuración?",
     "prompt_en": "What is known about configuration reference?",
     "applies_when": "always",
     "output_field": "Q07.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.04",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre visibilidad?",
     "prompt_en": "What is known about observability?",
     "applies_when": "always",
     "output_field": "Q07.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.05",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre punto único de fallo?",
     "prompt_en": "What is known about single point of failure?",
     "applies_when": "always",
     "output_field": "Q07.05",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q07.06",
     "source": "table-2-3",
     "domain": "Q07",
-    "prompt_es": "¿Qué se conoce sobre mitigación?",
     "prompt_en": "What is known about mitigation?",
     "applies_when": "always",
     "output_field": "Q07.06",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q08.01",
     "source": "table-2-3",
     "domain": "Q08",
-    "prompt_es": "¿Qué se conoce sobre origen de claves?",
     "prompt_en": "What is known about key origin?",
     "applies_when": "always",
     "output_field": "Q08.01",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q08.02",
     "source": "table-2-3",
     "domain": "Q08",
-    "prompt_es": "¿Qué se conoce sobre custodia?",
     "prompt_en": "What is known about custody?",
     "applies_when": "always",
     "output_field": "Q08.02",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q08.03",
     "source": "table-2-3",
     "domain": "Q08",
-    "prompt_es": "¿Qué se conoce sobre gestor?",
     "prompt_en": "What is known about key manager?",
     "applies_when": "always",
     "output_field": "Q08.03",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q08.04",
     "source": "table-2-3",
     "domain": "Q08",
-    "prompt_es": "¿Qué se conoce sobre transporte?",
     "prompt_en": "What is known about key transport?",
     "applies_when": "always",
     "output_field": "Q08.04",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   },
   {
     "id": "Q08.05",
     "source": "table-2-3",
     "domain": "Q08",
-    "prompt_es": "¿Qué se conoce sobre envoltura de claves?",
     "prompt_en": "What is known about key wrapping?",
     "applies_when": "always",
     "output_field": "Q08.05",
-    "follow_up": "Solicitar referencia redactada y responsable si falta evidencia."
+    "follow_up": "If evidence is missing, request a redacted reference and an owner."
   }
 ]
