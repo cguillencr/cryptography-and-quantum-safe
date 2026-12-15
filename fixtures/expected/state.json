@@ -1,0 +1,162 @@
+{
+  "assessment": {
+    "id": "demo",
+    "schema_version": 1,
+    "scope": "API de personal ficticia",
+    "environments": [
+      "lab"
+    ],
+    "exclusions": [],
+    "language": "es",
+    "updated_at": "2026-01-01T00:00:00+00:00",
+    "domains": {
+      "D01": "reviewed",
+      "D02": "reviewed",
+      "D03": "reviewed",
+      "D04": "pending",
+      "D05": "pending",
+      "D06": "pending",
+      "D07": "pending",
+      "D08": "pending"
+    },
+    "next_question_id": "D04",
+    "status": "active"
+  },
+  "assets": [
+    {
+      "asset_id": "api",
+      "name": "api",
+      "environment": "lab",
+      "category": "app",
+      "owner_team": "app",
+      "source_refs": [
+        "demo-2026-01-01"
+      ],
+      "scope_status": "in",
+      "exclusion_reason": "",
+      "criticality": "pending",
+      "routes": [
+        "QSE_CANDIDATE"
+      ],
+      "review_status": "partial",
+      "priority": "pending",
+      "repository": "fixtures/java",
+      "revision": "demo",
+      "language": "Java",
+      "compatibility": "confirmar"
+    },
+    {
+      "asset_id": "idp",
+      "name": "idp",
+      "environment": "lab",
+      "category": "vendor",
+      "owner_team": "vendor",
+      "source_refs": [
+        "demo-2026-01-01"
+      ],
+      "scope_status": "in",
+      "exclusion_reason": "",
+      "criticality": "pending",
+      "routes": [
+        "VENDOR_REVIEW"
+      ],
+      "review_status": "partial",
+      "priority": "pending"
+    },
+    {
+      "asset_id": "vpn",
+      "name": "vpn",
+      "environment": "lab",
+      "category": "network",
+      "owner_team": "network",
+      "source_refs": [
+        "demo-2026-01-01"
+      ],
+      "scope_status": "in",
+      "exclusion_reason": "",
+      "criticality": "pending",
+      "routes": [
+        "CONFIG_REVIEW"
+      ],
+      "review_status": "partial",
+      "priority": "pending"
+    }
+  ],
+  "dependencies": [
+    {
+      "from_id": "api",
+      "to_id": "idp",
+      "purpose": "emisión",
+      "operator": "idp",
+      "evidence_ref": "demo"
+    },
+    {
+      "from_id": "api",
+      "to_id": "vpn",
+      "purpose": "transporte",
+      "operator": "vpn",
+      "evidence_ref": "demo"
+    }
+  ],
+  "uses": [
+    {
+      "use_id": "api",
+      "asset_id": "api",
+      "purpose": "verificación",
+      "answers": [
+        {
+          "question_id": "Q03.01",
+          "value": "SHA256withRSA",
+          "evidence_status": "verified",
+          "source_ref": "demo-Firma.java",
+          "observed_at": "2026-01-01",
+          "reviewed": true,
+          "reason": "ejemplo ficticio"
+        }
+      ]
+    },
+    {
+      "use_id": "idp",
+      "asset_id": "idp",
+      "purpose": "firma",
+      "answers": [
+        {
+          "question_id": "Q03.01",
+          "value": "RSA",
+          "evidence_status": "declared",
+          "source_ref": "demo-entrevista",
+          "observed_at": "2026-01-01",
+          "reviewed": false,
+          "reason": "ejemplo ficticio"
+        }
+      ]
+    },
+    {
+      "use_id": "vpn",
+      "asset_id": "vpn",
+      "purpose": "intercambio",
+      "answers": [
+        {
+          "question_id": "Q03.01",
+          "value": null,
+          "evidence_status": "unknown",
+          "source_ref": "demo-entrevista",
+          "observed_at": "2026-01-01",
+          "reviewed": false,
+          "reason": "ejemplo ficticio"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "A1",
+      "asset_id": "vpn",
+      "gap": "Q03.01",
+      "next_step": "Solicitar perfil redactado",
+      "owner_team": "network",
+      "status": "open"
+    }
+  ],
+  "history": []
+}
