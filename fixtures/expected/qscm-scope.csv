@@ -1,0 +1,4 @@
+asset_id,environment,category,owner_team,source_refs,dependencies,open_actions,criticality,priority,rationale,routes,review_status
+api,lab,app,app,['demo-2026-01-01'],idp | vpn,,pending,pending,,['QSE_CANDIDATE'],partial
+idp,lab,vendor,vendor,['demo-2026-01-01'],,,pending,pending,,['VENDOR_REVIEW'],partial
+vpn,lab,network,network,['demo-2026-01-01'],,A1,pending,pending,,['CONFIG_REVIEW'],partial

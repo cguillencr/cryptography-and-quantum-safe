@@ -7,9 +7,14 @@ Use this selection to identify the right delivery channel. Confirm regional avai
 | Develop circuits | [Qiskit SDK](https://quantum.cloud.ibm.com/docs/en/guides/install-qiskit) | Open-source Python package for local development. Building circuits does not require a quantum processing unit (QPU). |
 | Run on quantum hardware | [IBM Quantum Platform](https://quantum.cloud.ibm.com/) and [Qiskit Runtime](https://quantum.cloud.ibm.com/docs/en/guides/plans-overview) | Web platform and managed service. Explore Open where available, Pay-As-You-Go for metered usage and Flex or Premium for contracted access. |
 | Evaluate dedicated infrastructure | [IBM Quantum](https://www.ibm.com/quantum) System Two | Modular physical system. Discuss capacity, location, operations and commercial terms with IBM. |
+| Start migration planning | [IBM Quantum Safe Cryptography Manager (QSCM)](qscm.md) | Enterprise inventory, operational context, exposure and migration tracking. Confirm deployment and connectors for the licensed release. |
+| Bridge compatible endpoints | [IBM Quantum Safe Proxy](proxy.md) | Interoperability during phased migration. Validate each connection and trust boundary. |
 | Inventory source code | [IBM Quantum Safe Explorer](explorer.md) | Licensed distribution with CLI and VS Code extension. Source analysis can produce a CBOM. |
-| Consolidate findings | [IBM Guardium Cryptography Manager](https://www.ibm.com/docs/en/guardium-cm/2.0.x?topic=getting-portfolio-view-code-repositories) | Enterprise platform. Repository portfolio view is documented from 2.0.1.0. Confirm supported connectors and deployment options for the purchased edition. |
 | Plan a transition | [Quantum Safe Transformation Services and Academy](https://www.ibm.com/services/quantum-safe) | Consulting services and online training. |
+
+## Suite naming
+
+[IBM lists three software components](https://www.ibm.com/quantum/quantum-safe). QSCM builds on Guardium Cryptography Manager (GCM). Earlier documentation may refer to Quantum Safe Remediator for Proxy. Explorer (QSE) covers application source. Treat earlier product names as search aids and check version-specific differences before planning upgrades. See the [suite announcement](https://www.ibm.com/new/announcements/what-s-new-ibm-quantum-safe-enables-confident-post-quantum-cryptography-migration).
 
 For quantum algorithms, start with Qiskit and establish a classical benchmark. For PQC, begin with the [inventory](assessment.md). PQC adoption does not require a QPU.
 

@@ -20,3 +20,9 @@ See the [complete example](../../../fixtures/expected/state.json). Fields are st
 Use a unique asset_id per environment. scope_status is in/excluded. review_status is pending/partial/complete. source_refs and routes are lists. For Explorer include repository, revision, language and compatibility. dependencies links two IDs by purpose. Each use has an answers list. evidence_status accepts verified with reviewed set to true, a date and source, declared, conflicting with multiple sources, unknown with a null value, or not_applicable with a reason. For unknown or conflicting answers add an open action with the question ID in gap and the same asset. Set status to closed after resolution. Mark missing owners as unassigned.
 
 Evidence coverage counts verified answers over 35 fields per known use including pending fields, less justified exclusions. Interview coverage counts complete in-scope assets over known in-scope assets. Completion requires at least one use, every question addressed and review_status complete. Undiscovered uses can understate remaining work. N/A indicates a zero denominator. Review evidence and exclusion reasons manually.
+
+## QSCM kickoff
+
+For a Quantum Safe Cryptography Manager (QSCM) kickoff, confirm the target release, lab access, first approved evidence source and decision owner. Use qscm-scope.csv as a manual planning worksheet. Review every in-scope asset, its outgoing dependencies and open asset actions. Check follow-ups.csv separately for domain actions. Keep exclusions in assets.csv. Never upload these files automatically or claim a supported import.
+
+Use qse-scope.csv for accessible source only. If an owner reports a legacy TLS constraint, ask where each session terminates, who owns certificates and whether a native upgrade is planned. Record a Quantum Safe Proxy feasibility question as a CONFIG_REVIEW action. Do not assume VPN support or end-to-end protection. Keep deployment decisions with the human reviewer.

@@ -4,6 +4,8 @@ An independent field guide to post-quantum cryptography (PQC) consulting. Follow
 
 | Start here | Outcome |
 |---|---|
+| [Phase 1 with QSCM](docs/qscm.md) | Run a kickoff, plan the environment and select a pilot |
+| [Quantum Safe Proxy](docs/proxy.md) | Evaluate interoperability and residual exposure |
 | [IBM Quantum offerings](docs/products.md) | Choose an access plan, software package or service |
 | [Eight-week learning plan](docs/plan.md) | Prepare and defend a migration proposal |
 | [IBM inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) | Map asset categories to interview questions |
@@ -29,6 +31,6 @@ cat assessments/demo/summary.md
 python3 -m unittest discover -s tests -v
 ~~~
 
-Compare the report with the [expected output](fixtures/expected/summary.md). Only the API has source available for Explorer. The other assets require configuration and vendor reviews. The interview inventory is separate from a scanner-generated cryptography bill of materials (CBOM).
+Compare the report with the [expected output](fixtures/expected/summary.md). Compare the three assets in qscm-scope.csv with the single API in qse-scope.csv. Only the API has source available for Explorer. The other assets require configuration and vendor reviews. The interview inventory is separate from a scanner-generated cryptography bill of materials (CBOM).
 
 Keep sensitive evidence outside Git in approved storage. Use synthetic examples in commits. Maintain documentation, source, tests, fixtures and commit messages in English.

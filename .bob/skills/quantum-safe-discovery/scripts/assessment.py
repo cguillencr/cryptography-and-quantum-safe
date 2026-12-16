@@ -129,10 +129,21 @@ def cell(v):
 
 def export(s,p):
     summary,rows=report(s)
-    qse=[x for x in s['assets'] if x['scope_status']=='in' and 'QSE_CANDIDATE' in x['routes']]
+    scope = []
+    for asset in s['assets']:
+        if asset['scope_status'] != 'in':
+            continue
+        key = asset['asset_id']
+        dependencies = sorted({d['to_id'] for d in s['dependencies'] if d['from_id'] == key})
+        actions = sorted(t['action_id'] for t in s['actions']
+                         if t.get('asset_id') == key and t['status'] == 'open')
+        scope.append(dict(asset, dependencies=' | '.join(dependencies),
+                          open_actions=' | '.join(actions)))
+    qse = [x for x in scope if 'QSE_CANDIDATE' in x['routes']]
     for name,fields,data in [
         ('assets','asset_id name environment category owner_team source_refs scope_status exclusion_reason criticality routes review_status priority rationale',s['assets']),
         ('crypto-inventory','asset_id use_id purpose question_id value unit evidence_status source_ref observed_at reason',rows),
+        ('qscm-scope','asset_id environment category owner_team source_refs dependencies open_actions criticality priority rationale routes review_status',scope),
         ('qse-scope','asset_id repository revision language compatibility',qse),
         ('follow-ups','action_id asset_id domain_id gap next_step owner_team due_date status',s['actions'])]:
         def write(f):

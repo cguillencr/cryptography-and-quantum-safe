@@ -52,3 +52,24 @@ class TestLab(unittest.TestCase):
         self.s['assets'].append(self.s['assets'][0])
         with self.assertRaises(ValueError):
             m.validate(self.s,'demo')
+
+
+class KickoffTest(unittest.TestCase):
+    def test_scope_and_exclusions(self):
+        import csv
+        s = m.fresh('demo', True)
+        s['assets'].append(dict(s['assets'][0], asset_id='outside',
+                                scope_status='excluded', exclusion_reason='separate assessment'))
+        m.validate(s, 'demo')
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            m.export(s, folder)
+            def read(name):
+                with (folder / name).open(encoding='utf8') as stream:
+                    return {row['asset_id']: row for row in csv.DictReader(stream)}
+            scope = read('qscm-scope.csv')
+            self.assertEqual(set(scope), {'api', 'idp', 'vpn'})
+            self.assertEqual(scope['api']['dependencies'], 'idp | vpn')
+            self.assertEqual(scope['vpn']['open_actions'], 'A1')
+            self.assertEqual(set(read('qse-scope.csv')), {'api'})
+            self.assertIn('outside', read('assets.csv'))
