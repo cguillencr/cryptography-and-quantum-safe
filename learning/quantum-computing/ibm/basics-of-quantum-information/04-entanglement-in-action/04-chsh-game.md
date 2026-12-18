@@ -1,0 +1,3 @@
+# Entanglement in action — CHSH game
+
+[IBM lesson](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/entanglement-in-action/chsh-game) · [Course index](../README.md#entanglement-in-action)

@@ -1,36 +1,51 @@
-# IBM Quantum Safe Lab
+# Quantum Consulting
 
-An independent field guide to post-quantum cryptography (PQC) consulting. Follow a fictional API, an external identity provider and a managed VPN from the first interview to a proposed review plan. No quantum hardware is required.
+An independent guide to quantum computing and quantum-safe migration. Start with the fundamentals, choose a lab by the problem you need to solve, or consult the reference material. The first examples use IBM tools.
 
-| Start here | Outcome |
+## 1. Learning
+
+### Quantum computing
+
+[Basics of quantum information — full course index](learning/quantum-computing/ibm/basics-of-quantum-information/README.md) · [Start the first IBM lesson](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/introduction)
+
+[Single systems](learning/quantum-computing/ibm/basics-of-quantum-information/README.md#single-systems) · [Multiple systems](learning/quantum-computing/ibm/basics-of-quantum-information/README.md#multiple-systems) · [Quantum circuits](learning/quantum-computing/ibm/basics-of-quantum-information/README.md#quantum-circuits) · [Entanglement in action](learning/quantum-computing/ibm/basics-of-quantum-information/README.md#entanglement-in-action)
+
+### Cryptography and consulting
+
+| Study area | Guide |
 |---|---|
-| [Phase 1 with QSCM](docs/qscm.md) | Run a kickoff, plan the environment and select a pilot |
-| [Quantum Safe Proxy](docs/proxy.md) | Evaluate interoperability and residual exposure |
-| [IBM Quantum offerings](docs/products.md) | Choose an access plan, software package or service |
-| [Eight-week learning plan](docs/plan.md) | Prepare and defend a migration proposal |
-| [IBM inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) | Map asset categories to interview questions |
-| [Asset and library assessment](docs/assessment.md) | Reconcile components, evidence and owners |
-| [Bob skill](.bob/skills/quantum-safe-discovery/README.md) | Run an interview and export its scope |
-| [Explorer on macOS](docs/explorer.md) | Review a Python signature verifier locally |
+| Cryptography fundamentals | [Keys, signatures, certificates and protocols](learning/cryptography/README.md) |
+| Post-quantum cryptography | [Threats, standards and migration choices](learning/quantum-safe/README.md) |
+| Consulting skills | [Asset discovery and library assessment](learning/consulting/assessment.md) |
+| Applied training | [Eight-week Quantum Safe roadmap](learning/quantum-safe/roadmap.md) |
 
-## Inventory baseline
+## 2. Labs & Tools
+
+[Browse the tool catalog](labs/README.md) or choose a task below.
+
+### Quantum Safe
+
+1. [IBM Quantum Safe Explorer](labs/quantum_safe/ibm/explorer/README.md) — inspect Python source for cryptographic operations.
+2. [IBM Quantum Safe Cryptography Manager](labs/quantum_safe/ibm/qscm/README.md) — scope a migration, reconcile evidence and select a pilot.
+3. [IBM Quantum Safe Proxy](labs/quantum_safe/ibm/proxy/README.md) — examine TLS interoperability and residual exposure.
+
+### Quantum Computing
+
+| Need | Tool |
+|---|---|
+| Build a circuit locally | [Qiskit SDK](labs/quantum_computing/ibm/qiskit-sdk.md) |
+| Execute a workload | [Qiskit Runtime](labs/quantum_computing/ibm/runtime.md) |
+| Select compute resources | [IBM Quantum Platform](labs/quantum_computing/ibm/platform.md) |
+| Evaluate dedicated infrastructure | [IBM Quantum System Two](labs/quantum_computing/ibm/system-two.md) |
+
+### Consulting Automation
+
+[Reusable workflows](labs/consulting-automation/README.md) · [Five-minute discovery demo](labs/consulting-automation/README.md#five-minute-demo) · [Bob skill](.bob/skills/quantum-safe-discovery/README.md)
+
+## 3. Other Resources
+
+[Reference library](resources/README.md) · [Inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) · [Decision template](labs/quantum_safe/ibm/qscm/README.md#decision-record)
+
+### Inventory baseline
 
 Start with [IBM Redbooks, *Transitioning to Quantum-Safe Cryptography on IBM Z*, chapter 2](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36). The inventory overview identifies what to examine. [Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37) suggests what to ask. This project extends that IBM Z guidance to hybrid environments.
-
-## Five-minute demo
-
-Run these commands from the repository root with Python 3.10 or later. The interview utility uses the standard library. For the optional signature test, install the [fixture dependencies](docs/explorer.md). Use a new ID if demo already exists.
-
-~~~sh
-S=.bob/skills/quantum-safe-discovery/scripts/assessment.py
-python3 "$S" init demo --demo
-python3 "$S" resume demo
-python3 "$S" validate demo
-python3 "$S" export demo
-cat assessments/demo/summary.md
-python3 -m unittest discover -s tests -v
-~~~
-
-Compare the report with the [expected output](fixtures/expected/summary.md). Compare the three assets in qscm-scope.csv with the single API in qse-scope.csv. Only the API has source available for Explorer. The other assets require configuration and vendor reviews. The interview inventory is separate from a scanner-generated cryptography bill of materials (CBOM).
-
-Keep sensitive evidence outside Git in approved storage. Use synthetic examples in commits. Maintain documentation, source, tests, fixtures and commit messages in English.

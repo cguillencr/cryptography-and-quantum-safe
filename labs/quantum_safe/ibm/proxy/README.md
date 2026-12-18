@@ -24,6 +24,6 @@ The first leg retains its existing exposure. The proxy becomes a trust boundary 
 1. Compare a native upgrade with temporary mediation. Record why the upgrade is delayed, who owns each endpoint and when the exception expires.
 2. Check certificate ownership, trust stores, mutual TLS identity, certificate pinning and whether termination is permitted. If end-to-end client identity cannot be preserved as required, stop and redesign.
 3. In an authorized lab, compare negotiated profiles, invalid certificate rejection, p95 latency, throughput and failover against agreed thresholds. Verify that unsupported profiles fail according to policy. Record only sanitized observations.
-4. Define rollback to a previously approved route, the approver and the retirement condition. Record residual risk in the [phase 1 decision](qscm.md#decision-record).
+4. Define rollback to a previously approved route, the approver and the retirement condition. Record residual risk in the [phase 1 decision](../qscm/README.md#decision-record).
 
 For the demo VPN, the protocol is unknown. Request configuration evidence before considering this component. The Python signature fixture concerns application signatures and cannot demonstrate TLS interoperability.

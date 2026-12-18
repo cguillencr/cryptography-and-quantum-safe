@@ -4,14 +4,14 @@ Budget four hours each week. Spend one hour reading, two practicing and one expl
 
 | Week | Study and practice | Completion criterion |
 |---|---|---|
-| 1 | [Quantum Safe Academy](https://www.ibm.com/services/quantum-safe) Orientation and Foundation. Review the [suite](products.md). | Explain the three components and lead a mock kickoff. |
+| 1 | [Quantum Safe Academy](https://www.ibm.com/services/quantum-safe) Orientation and Foundation. Review the [suite](../../labs/README.md). | Explain the three components and lead a mock kickoff. |
 | 2 | [NIST standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved). Draw a TLS connection carrying a signed JWT. | Distinguish authentication, encryption, ML-KEM (203) for key establishment and ML-DSA (204) and SLH-DSA (205) for signatures. |
-| 3 | Use the [IBM checklist](../.bob/skills/quantum-safe-discovery/references/source-map.md) and [Bob interview](../README.md#five-minute-demo). | Reconcile three assets, evidence gaps, owners and exclusions. |
-| 4 | [QSCM lab A](qscm.md). Compare the phase 1 worksheet with the [library assessment](assessment.md). | Explain discrepancies between installed dependencies, source calls and operational evidence. |
-| 5 | [QSCM lab B](qscm.md). Plan platform, entitlements, roles and one connector. | Demonstrate a repeatable refresh in a sandbox or submit a readiness checklist with all untested items marked pending. |
-| 6 | Prioritize QSCM findings and run the [Explorer lab](explorer.md) for one application. | Link each observation to a deployed revision or flag the gap. Without a license review the Python fixture manually. |
-| 7 | Run the [Proxy exercise](proxy.md) and compare temporary mediation with a native upgrade. | Present per-leg protection, identity constraints, acceptance thresholds and rollback ownership. |
-| 8 | Review the [migration decision record](qscm.md#decision-record) with a mock risk committee in 15 minutes. | Submit scope, gaps, phase costs, owners, residual risks and the requested pilot decision. |
+| 3 | Use the [IBM checklist](../../.bob/skills/quantum-safe-discovery/references/source-map.md) and [Bob interview](../../labs/consulting-automation/README.md#five-minute-demo). | Reconcile three assets, evidence gaps, owners and exclusions. |
+| 4 | [QSCM lab A](../../labs/quantum_safe/ibm/qscm/README.md). Compare the phase 1 worksheet with the [library assessment](../consulting/assessment.md). | Explain discrepancies between installed dependencies, source calls and operational evidence. |
+| 5 | [QSCM lab B](../../labs/quantum_safe/ibm/qscm/README.md). Plan platform, entitlements, roles and one connector. | Demonstrate a repeatable refresh in a sandbox or submit a readiness checklist with all untested items marked pending. |
+| 6 | Prioritize QSCM findings and run the [Explorer lab](../../labs/quantum_safe/ibm/explorer/README.md) for one application. | Link each observation to a deployed revision or flag the gap. Without a license review the Python fixture manually. |
+| 7 | Run the [Proxy exercise](../../labs/quantum_safe/ibm/proxy/README.md) and compare temporary mediation with a native upgrade. | Present per-leg protection, identity constraints, acceptance thresholds and rollback ownership. |
+| 8 | Review the [migration decision record](../../labs/quantum_safe/ibm/qscm/README.md#decision-record) with a mock risk committee in 15 minutes. | Submit scope, gaps, phase costs, owners, residual risks and the requested pilot decision. |
 
 Suggested time allocation across activities: 35% QSCM, 25% cryptography and PQC, 20% discovery interviews, 10% Explorer and 10% Proxy. This is a training recommendation. Optional background: [Basics of quantum information](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information). Compare a 75/25 bit with a qubit having amplitudes √3/2 and 1/2 and explain why one measurement basis cannot distinguish them.
 

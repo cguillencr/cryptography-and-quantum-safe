@@ -1,6 +1,6 @@
 import unittest, sys, tempfile, subprocess, json
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root/'.bob/skills/quantum-safe-discovery/scripts'))
 import assessment as m
 
@@ -30,7 +30,7 @@ class TestLab(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(2):
                 m.export(self.s,Path(tmp))
-                for f in (root/'fixtures/expected').glob('*'):
+                for f in (root/'labs/consulting-automation/expected').glob('*'):
                     if f.suffix!='.json':
                         self.assertEqual(f.read_text(),(Path(tmp)/f.name).read_text())
         self.assertEqual(m.cell(' =1'),"' =1")

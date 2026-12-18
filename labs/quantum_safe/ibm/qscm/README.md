@@ -13,11 +13,11 @@ The first decision is which service to migrate first and what evidence is still 
 
 ## Lab A — local rehearsal without a license
 
-Run the [five-minute demo](../README.md#five-minute-demo). Open [qscm-scope.csv](../fixtures/expected/qscm-scope.csv) and reconcile it with [the interview inventory](../fixtures/expected/crypto-inventory.csv). The worksheet supports a human review. It is not an IBM import format or a live integration.
+Run the [five-minute demo](../../../consulting-automation/README.md#five-minute-demo). Open [qscm-scope.csv](../../../consulting-automation/expected/qscm-scope.csv) and reconcile it with [the interview inventory](../../../consulting-automation/expected/crypto-inventory.csv). The worksheet supports a human review. It is not an IBM import format or a live integration.
 
 | Asset | Evidence available | Decision |
 |---|---|---|
-| api | Source requests RSA verification | Ask development to map the source revision to a deployment. Queue the [Explorer lab](explorer.md). |
+| api | Source requests RSA verification | Ask development to map the source revision to a deployment. Queue the [Explorer lab](../explorer/README.md). |
 | idp | Vendor reports RSA signing | Request supported signing profiles and a coexistence timeline. Confirm the API can verify each profile. |
 | vpn | Key exchange unknown | Ask operations for a redacted profile. Keep priority pending and avoid inferring TLS proxy compatibility. |
 
@@ -56,7 +56,7 @@ Copy this table into an approved project workspace. Keep real assessments out of
 | Scope | Service, environment, owner, excluded assets and rationale |
 | Coverage | Matched unique assets / expected in-scope assets, source dates and unmatched records |
 | Priority | Business impact, secrecy lifetime, transition duration, uncertainty |
-| Next change | Native upgrade, vendor dependency, [Proxy feasibility](proxy.md) or further evidence |
+| Next change | Native upgrade, vendor dependency, [Proxy feasibility](../proxy/README.md) or further evidence |
 | Approval | Decision maker, test criteria, rollback trigger, next review |
 
 The local exercise validates the workflow only. Product installation, connectors, licensing and runtime behavior remain subject to verification in the target environment.
