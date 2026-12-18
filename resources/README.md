@@ -7,6 +7,10 @@
 - [IBM Quantum Safe Academy](https://www.ibm.com/services/quantum-safe) and [IBM Research on quantum-safe algorithms](https://research.ibm.com/projects/quantum-safe-cryptography).
 - [NIST post-quantum cryptography standards](https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved).
 
+## Bob skill
+
+[Quantum Safe Discovery](../.bob/skills/quantum-safe-discovery/README.md) · [Skill instructions](../.bob/skills/quantum-safe-discovery/SKILL.md) · [Five-minute demo](../labs/consulting-automation/README.md#five-minute-demo)
+
 ## Consulting materials
 
 - [Interview checklist](../.bob/skills/quantum-safe-discovery/references/source-map.md) and [question catalog](../.bob/skills/quantum-safe-discovery/references/questions.json).

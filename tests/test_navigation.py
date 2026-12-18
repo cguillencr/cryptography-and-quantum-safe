@@ -36,4 +36,4 @@ class NavigationTest(unittest.TestCase):
             self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (page, url))
             if anchor:
                 headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
-                self.assertIn(anchor, [h.lower().replace(" ", "-") for h in headings], page)
+                self.assertIn(anchor, [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings], page)

@@ -2,9 +2,17 @@
 
 An independent guide to quantum computing and quantum-safe migration. Start with the fundamentals, choose a lab by the problem you need to solve, or consult the reference material. The first examples use IBM tools.
 
+## Table of contents
+
+| Section | Jump to |
+|---|---|
+| [1. Learning](#1-learning) | [Quantum computing fundamentals](#quantum-computing-fundamentals) · [Cryptography and consulting](#cryptography-and-consulting) |
+| [2. Labs & Tools](#2-labs--tools) | [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) |
+| [3. Other Resources](#3-other-resources) | [Bob skill](#bob-skill) · [Inventory baseline](#inventory-baseline) |
+
 ## 1. Learning
 
-### Quantum computing
+### Quantum computing fundamentals
 
 [Basics of quantum information — full course index](learning/quantum-computing/ibm/basics-of-quantum-information/README.md) · [Start the first IBM lesson](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/introduction)
 
@@ -40,11 +48,15 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 
 ### Consulting Automation
 
-[Reusable workflows](labs/consulting-automation/README.md) · [Five-minute discovery demo](labs/consulting-automation/README.md#five-minute-demo) · [Bob skill](.bob/skills/quantum-safe-discovery/README.md)
+[Reusable workflows](labs/consulting-automation/README.md) · [Five-minute discovery demo](labs/consulting-automation/README.md#five-minute-demo)
 
 ## 3. Other Resources
 
 [Reference library](resources/README.md) · [Inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) · [Decision template](labs/quantum_safe/ibm/qscm/README.md#decision-record)
+
+### Bob skill
+
+Use [Quantum Safe Discovery](.bob/skills/quantum-safe-discovery/README.md) to prepare an inventory interview, identify evidence gaps and export the assessment scope. See the [skill instructions](.bob/skills/quantum-safe-discovery/SKILL.md) and [question catalog](.bob/skills/quantum-safe-discovery/references/questions.json).
 
 ### Inventory baseline
 
