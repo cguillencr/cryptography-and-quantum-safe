@@ -1,12 +1,12 @@
 # Explorer discovery on macOS
 
-Use approved software and the two synthetic targets in this lab. The steps below are an experiment plan. No licensed scan, FIPS validation or Bob-assisted run is claimed.
+Use approved software and the synthetic Python fixture in this lab. The steps below are an experiment plan. No licensed scan, FIPS validation or Bob-assisted run is claimed.
 
 ## Check the active components
 
 Use the [installation guide](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=installing-uninstalling-quantum-safe-explorer) and authorized distribution channel. In Passport Advantage, request access to the entitled site through the site administrator. Download tools and scanner prerequisites are separate. Check the requirements of the selected release before installing any runtime.
 
-Record the installed extension version, the engine version from a fresh run and the CLI package version separately. Check the port in `~/qs-explorer/server-config.properties` if present. Compare the configured server address with the active listener. A properties file alone cannot establish service health. If the configured port is 8000, inspect it locally with the first command. Check the service log in a separate terminal when available.
+Record the installed extension version and the engine version from a fresh run separately. Check the port in `~/qs-explorer/server-config.properties` if present. Compare the configured server address with the active listener. A properties file alone cannot establish service health. If the configured port is 8000, inspect it locally with the first command. Check the service log in a separate terminal when available.
 
 ~~~sh
 lsof -nP -iTCP:8000 -sTCP:LISTEN
@@ -17,20 +17,14 @@ If versions disagree, check the active editor profile and server target, then fo
 
 ## Establish a baseline
 
-From the repository root run the checksum check. Then change to the extracted CLI directory in the same terminal, preserving the absolute sample path. Run each scan separately and retain its output outside Git before the next run.
-
-~~~sh
-SAMPLES="$PWD/labs/quantum_safe/ibm/explorer"
-node "$SAMPLES/nodejs/checksum.js"
-# Change to the extracted directory containing cli.sh before continuing.
-bash cli.sh -h
-bash cli.sh -i "$SAMPLES/nodejs" -l nodejs
-bash cli.sh -i "$SAMPLES/python" -l .py
-~~~
-
-Check the [CLI syntax](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=cli-using-quantum-safe-explorer) against local help. Use discovery for this comparison. The analysis flag -da changes the experiment. Inspect the Node.js report for the crypto.createHash call and the Python report for the signature verification operation. Record any missing detection as a coverage question. The Node check verifies the fixture only.
+1. Open the [Python fixture folder](python/) as the workspace in VS Code. Confirm that [signature.py](python/signature.py) is visible.
+2. In Settings, search for **Quantum Safe Explorer**. Set the source file extensions to `[".py"]` for this workspace. Check that exclusions do not hide the fixture.
+3. Open the Command Palette and select **Scan API Discovery** for the project. If prompted, select Python. Record the active engine version and effective filters.
+4. Open **Explorer Scan Results**. Confirm the run completed, the results loaded and the scanner processed the fixture. Compare the reported calls with the signature verification code. If the file count is zero, check the workspace root and scan mode before interpreting any compliance indicator.
 
 ## Editor configuration
+
+The Node.js profile below is an optional configuration reference for a separate, authorized backend project.
 
 Use [IBM's extension settings](https://www.ibm.com/docs/en/quantum-safe/quantum-safe-explorer/2.x?topic=configuring-quantum-safe-explorer-visual-studio-code-extension). In a dedicated test profile include nodejs in both User and Workspace settings. Save previous values before changing filters. Select API discovery and the Node.js language. Start with this isolated profile.
 

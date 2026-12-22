@@ -34,7 +34,7 @@ For a release using `~/qs-explorer/config.properties`, preserve existing setting
 
 ## Compare equivalent runs
 
-Use the [synthetic discovery targets](discovery.md#establish-a-baseline). Keep the tool build, source revision, exclusions, language and mode fixed. Run a baseline without assistance where supported. Then use the documented interface for an assisted run. Check whether the entry point is the editor, local service or CLI. Do not assume an undocumented CLI switch.
+Use the [Python discovery baseline](discovery.md#establish-a-baseline). Keep the tool build, source revision, exclusions, language and mode fixed. Run a baseline without assistance where supported. Then use the documented interface for an assisted run. Confirm whether the editor or the local service starts the integration. Record the invocation method.
 
 | Record | Baseline | Assisted |
 |---|---|---|

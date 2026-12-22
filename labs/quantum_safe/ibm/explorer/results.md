@@ -24,11 +24,10 @@ File names and paths can vary by version and scan mode. Check the current run's 
 
 Inspect the CBOM's declared format and specification version. Check component identities and dependencies before relying on it. Keep all generated files outside version control. They may include source fragments, file paths or system details.
 
-## Interpret the synthetic targets
+## Interpret the Python fixture
 
 - **Python** — the verifier uses RSA, PKCS #1 v1.5 padding and SHA-256. The source does not establish deployed key size, provider or the certificate lifecycle.
-- **Node.js** — the checksum uses SHA-256 on a fixed public string. Initialization, update and digest operations may appear as multiple calls supporting a single use.
-- **JWT and certificates** — identify issuer, verifier, allowed signature algorithms, key custody and rotation. Compare approved configuration with runtime evidence. Review trust stores and TLS termination separately. Neither fixture exercises a JWT flow or certificate deployment.
+- **JWT and certificates** — identify issuer, verifier, allowed signature algorithms, key custody and rotation. Compare approved configuration with runtime evidence. Review trust stores and TLS termination separately. The Python fixture does not exercise a JWT flow or certificate deployment.
 - **Unsalted hash warnings** — [CWE-759](https://cwe.mitre.org/data/definitions/759.html) requires context. Distinguish password storage, deterministic checksums, content fingerprints and cache keys. Consider input predictability, confidentiality and whether authenticity is required. A checksum alone cannot authenticate an untrusted file. Document the rationale before closing any warning.
 
 ## Compare runs
