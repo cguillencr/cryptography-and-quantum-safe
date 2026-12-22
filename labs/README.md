@@ -6,7 +6,7 @@ Choose a business need first. Each technology area groups implementations by pro
 
 | Goal | Offering | Delivery and use |
 |---|---|---|
-| Inventory source code | [IBM Quantum Safe Explorer](quantum_safe/ibm/explorer/README.md) | Licensed distribution with CLI and VS Code extension. Source analysis can produce a CBOM. |
+| Inventory source code | [IBM Quantum Safe Explorer](quantum_safe/ibm/explorer/README.md) | [CLI and editor discovery](quantum_safe/ibm/explorer/discovery.md), [Bob evaluation](quantum_safe/ibm/explorer/bob.md) and [CBOM review](quantum_safe/ibm/explorer/results.md). |
 | Start migration planning | [IBM Quantum Safe Cryptography Manager (QSCM)](quantum_safe/ibm/qscm/README.md) | Enterprise inventory, operational context, exposure and migration tracking. Confirm deployment and connectors for the licensed release. |
 | Bridge compatible endpoints | [IBM Quantum Safe Proxy](quantum_safe/ibm/proxy/README.md) | Interoperability during phased migration. Validate each connection and trust boundary. |
 | Plan a transition | [Quantum Safe Transformation Services and Academy](https://www.ibm.com/services/quantum-safe) | Consulting services and online training. |

@@ -33,7 +33,7 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 
 ### Quantum Safe
 
-1. [IBM Quantum Safe Explorer](labs/quantum_safe/ibm/explorer/README.md) — inspect Python source for cryptographic operations.
+1. [IBM Quantum Safe Explorer](labs/quantum_safe/ibm/explorer/README.md) — run Python and Node.js discovery, evaluate Bob integration and [interpret scan results](labs/quantum_safe/ibm/explorer/results.md).
 2. [IBM Quantum Safe Cryptography Manager](labs/quantum_safe/ibm/qscm/README.md) — scope a migration, reconcile evidence and select a pilot.
 3. [IBM Quantum Safe Proxy](labs/quantum_safe/ibm/proxy/README.md) — examine TLS interoperability and residual exposure.
 
