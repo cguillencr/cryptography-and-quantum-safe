@@ -6,9 +6,14 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 
 | Section | Jump to |
 |---|---|
+| [0. Basis](#0-basis) | [Cryptography and quantum fundamentals](basis/README.md) |
 | [1. Learning](#1-learning) | [Quantum computing fundamentals](#quantum-computing-fundamentals) · [Cryptography and consulting](#cryptography-and-consulting) |
 | [2. Labs & Tools](#2-labs--tools) | [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) |
 | [3. Other Resources](#3-other-resources) | [Bob skill](#bob-skill) · [Inventory baseline](#inventory-baseline) |
+
+## 0. Basis
+
+[Cryptography and quantum fundamentals](basis/README.md) — start here for hashing, HMAC, JWT, AES-GCM, nonces, public-key cryptography, Shor and Grover, post-quantum standards, TLS/HTTP/3, Bitcoin and a practical migration matrix.
 
 ## 1. Learning
 
