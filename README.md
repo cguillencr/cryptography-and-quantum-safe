@@ -1,6 +1,8 @@
-# Quantum Consulting
+# Cryptography & Quantum-Safe Consulting
 
-An independent guide to quantum computing and quantum-safe migration. Start with the fundamentals, choose a lab by the problem you need to solve, or consult the reference material. The first examples use IBM tools.
+This independent project brings together cryptography, quantum computing and practical guidance for planning a post-quantum migration.
+
+The Crypto Lab uses a fictional document service to test what discovery tools can find. Compare their results with known examples, learn how to interpret a Cryptography Bill of Materials (CBOM), and use the consulting templates to plan an assessment. Tool guides cover IBM products and include plans to evaluate open-source alternatives.
 
 ## Table of contents
 
@@ -8,9 +10,10 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 |---|---|
 | [0. Basis](#0-basis) | [Cryptography and quantum fundamentals](basis/README.md) · [CBOM fundamentals](basis/cbom.md) |
 | [1. Learning](#1-learning) | [Quantum computing fundamentals](#quantum-computing-fundamentals) · [Cryptography and consulting](#cryptography-and-consulting) |
-| [2. Tool evaluations](#2-tool-evaluations) | [Crypto Lab](labs/README.md) · [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) · [Tools to explore](tools-evaluations/quantum_safe/tools-to-explore.md) |
-| [3. Other Resources](#3-other-resources) | [Bob skill](#bob-skill) · [Inventory baseline](#inventory-baseline) |
-| [4. Consulting Methodology](#4-consulting-methodology) | [Delivery playbook](consulting/README.md) · [Project workbook](consulting/project-template.md) |
+| [2. Labs](#2-labs) | [Crypto Lab](labs/README.md) · [Ground truth and scoring](labs/ground-truth/README.md) |
+| [3. Tool Evaluations](#3-tool-evaluations) | [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) · [Tools to explore](tools-evaluations/quantum_safe/tools-to-explore.md) |
+| [4. Other Resources](#4-other-resources) | [Bob skill](#bob-skill) · [Inventory baseline](#inventory-baseline) |
+| [5. Consulting Methodology](#5-consulting-methodology) | [Delivery playbook](consulting/README.md) · [Project workbook](consulting/project-template.md) |
 
 ## 0. Basis
 
@@ -35,10 +38,15 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 | Consulting skills | [Asset discovery and library assessment](learning/consulting/assessment.md) |
 | Applied training | [Eight-week Quantum Safe roadmap](learning/quantum-safe/roadmap.md) |
 
-## 2. Tool evaluations
+## 2. Labs
 
-[Tool evaluations](tools-evaluations/README.md) · [Crypto Lab](labs/README.md) · [Ground Truth and scoring](labs/ground-truth/README.md)
+[Crypto Lab](labs/README.md) — explore how a fictional company signs and stores documents. The lab guide is in Spanish.
 
+[Ground truth and scoring](labs/ground-truth/README.md) — compare scanner output with [48 documented cases](labs/ground-truth/ground-truth-v0.1.csv) to identify missed detections and false positives.
+
+## 3. Tool Evaluations
+
+[Browse the tool guides](tools-evaluations/README.md)
 
 ### Quantum Safe
 
@@ -62,7 +70,7 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 
 [Reusable workflows](tools-evaluations/consulting-automation/README.md) · [Five-minute discovery demo](tools-evaluations/consulting-automation/README.md#five-minute-demo)
 
-## 3. Other Resources
+## 4. Other Resources
 
 [Reference library](resources/README.md) · [Inventory checklist](.bob/skills/quantum-safe-discovery/references/source-map.md) · [Decision template](tools-evaluations/quantum_safe/ibm/qscm/README.md#decision-record)
 
@@ -74,7 +82,7 @@ Use [Quantum Safe Discovery](.bob/skills/quantum-safe-discovery/README.md) to pr
 
 Start with [IBM Redbooks, *Transitioning to Quantum-Safe Cryptography on IBM Z*, chapter 2](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36). The inventory overview identifies what to examine. [Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37) suggests what to ask. This project extends that IBM Z guidance to hybrid environments.
 
-## 4. Consulting Methodology
+## 5. Consulting Methodology
 
 [Delivery playbook](consulting/README.md) — reusable project phases, discovery workstreams, evidence quality, risk prioritization, migration and operational handoff.
 
