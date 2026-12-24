@@ -6,14 +6,17 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 
 | Section | Jump to |
 |---|---|
-| [0. Basis](#0-basis) | [Cryptography and quantum fundamentals](basis/README.md) |
+| [0. Basis](#0-basis) | [Cryptography and quantum fundamentals](basis/README.md) · [CBOM fundamentals](basis/cbom.md) |
 | [1. Learning](#1-learning) | [Quantum computing fundamentals](#quantum-computing-fundamentals) · [Cryptography and consulting](#cryptography-and-consulting) |
-| [2. Labs & Tools](#2-labs--tools) | [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) |
+| [2. Labs & Tools](#2-labs--tools) | [Quantum Safe](#quantum-safe) · [Quantum Computing](#quantum-computing) · [Consulting Automation](#consulting-automation) · [Tools to explore](labs/quantum_safe/tools-to-explore.md) |
 | [3. Other Resources](#3-other-resources) | [Bob skill](#bob-skill) · [Inventory baseline](#inventory-baseline) |
+| [4. Consulting Methodology](#4-consulting-methodology) | [Delivery playbook](consulting/README.md) · [Project workbook](consulting/project-template.md) |
 
 ## 0. Basis
 
 [Cryptography and quantum fundamentals](basis/README.md) — start here for hashing, HMAC, JWT, AES-GCM, nonces, public-key cryptography, Shor and Grover, post-quantum standards, TLS/HTTP/3, Bitcoin and a practical migration matrix.
+
+[CBOM fundamentals](basis/cbom.md) — distinguish discovery checklists, scanners, cryptographic inventories and the CycloneDX interchange format.
 
 ## 1. Learning
 
@@ -41,6 +44,9 @@ An independent guide to quantum computing and quantum-safe migration. Start with
 1. [IBM Quantum Safe Explorer](labs/quantum_safe/ibm/explorer/README.md) — run Python discovery in VS Code, configure Node.js filters, evaluate Bob integration and [interpret scan results](labs/quantum_safe/ibm/explorer/results.md).
 2. [IBM Quantum Safe Cryptography Manager](labs/quantum_safe/ibm/qscm/README.md) — scope a migration, reconcile evidence and select a pilot.
 3. [IBM Quantum Safe Proxy](labs/quantum_safe/ibm/proxy/README.md) — examine TLS interoperability and residual exposure.
+4. [CBOMkit and Sonar Cryptography](labs/quantum_safe/open-source/cbomkit/README.md) — planned labs for comparing source discovery, containers, CBOM validation, Node.js coverage gaps and QSCM ingestion.
+
+[Tools to explore](labs/quantum_safe/tools-to-explore.md) · [Research backlog (issue #1)](https://github.com/cguillencr/ibm-quantum-safe/issues/1) — source scanners, network/TLS/SSH, passive monitoring and further evidence sources.
 
 ### Quantum Computing
 
@@ -66,3 +72,9 @@ Use [Quantum Safe Discovery](.bob/skills/quantum-safe-discovery/README.md) to pr
 ### Inventory baseline
 
 Start with [IBM Redbooks, *Transitioning to Quantum-Safe Cryptography on IBM Z*, chapter 2](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36). The inventory overview identifies what to examine. [Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37) suggests what to ask. This project extends that IBM Z guidance to hybrid environments.
+
+## 4. Consulting Methodology
+
+[Delivery playbook](consulting/README.md) — reusable project phases, discovery workstreams, evidence quality, risk prioritization, migration and operational handoff.
+
+[Engagement workbook template](consulting/project-template.md) — copy the blank charter, scope, coverage matrix, evidence log, risk register and roadmap into an approved private project workspace. Do not store client information in this public repository.
