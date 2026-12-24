@@ -11,6 +11,12 @@ Choose a business need first. Each technology area groups implementations by pro
 | Bridge compatible endpoints | [IBM Quantum Safe Proxy](quantum_safe/ibm/proxy/README.md) | Interoperability during phased migration. Validate each connection and trust boundary. |
 | Plan a transition | [Quantum Safe Transformation Services and Academy](https://www.ibm.com/services/quantum-safe) | Consulting services and online training. |
 
+## Open-source and complementary discovery tools
+
+[CBOMkit and Sonar Cryptography](quantum_safe/open-source/cbomkit/README.md) — planned source, artifact and CBOM interoperability labs.
+
+[Tools to explore](quantum_safe/tools-to-explore.md) — documented capabilities, validation priorities, and network discovery options. [Track research in issue #1](https://github.com/cguillencr/ibm-quantum-safe/issues/1).
+
 ## Quantum Computing
 
 | Goal | Offering | Delivery and use |
