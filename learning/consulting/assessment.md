@@ -2,6 +2,8 @@
 
 Start with the [IBM Redbooks inventory overview](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36) and [questionnaire, Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37). Use the [skill checklist](../../.bob/skills/quantum-safe-discovery/references/source-map.md) to record coverage of keys, certificates, algorithms, secure storage, access, audit and specialized hardware.
 
+See the [engagement methodology](../../consulting/README.md), [CBOM fundamentals](../../basis/cbom.md), and [tool research catalog](../../labs/quantum_safe/tools-to-explore.md).
+
 Use authorized, redacted evidence and stable aliases per environment. Record the source, observation date, owner and outstanding questions for each conclusion.
 
 1. Trace the flow from consumer through storage, backup and recovery. Reconcile declared inventory, repositories and deployments. Separate both legs of a load-balanced connection. Include internal VPNs, devices, managed services and recovery environments.
