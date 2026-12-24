@@ -13,6 +13,6 @@ Use a signed message traveling through a TLS connection as a running example. As
 | Key management | Who can rotate or recover keys? | Custody roles and recovery procedures |
 | Libraries | Which implementation runs in production? | Locked dependencies and deployment metadata |
 
-Exercise: inspect the [Python verifier](../../labs/quantum_safe/ibm/explorer/python/signature.py). Identify its signature scheme and digest. Explain why the source alone cannot tell you which TLS group the application negotiates.
+Exercise: inspect the [Python verifier](../../tools-evaluations/quantum_safe/ibm/explorer/python/signature.py). Identify its signature scheme and digest. Explain why the source alone cannot tell you which TLS group the application negotiates.
 
 Continue to [post-quantum cryptography](../quantum-safe/README.md).

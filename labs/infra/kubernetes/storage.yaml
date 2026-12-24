@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: crypto-lab
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: documents
+  namespace: crypto-lab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 128Mi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signing
+  namespace: crypto-lab
+data:
+  profile: RSA-PSS
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: storage-check
+  namespace: crypto-lab
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: check
+          image: busybox:1.37
+          command: ["sh", "-ec", "test -s /keys/demo && test -s /config/profile && touch /data/ready"]
+          volumeMounts:
+            - {name: docs, mountPath: /data}
+            - {name: keys, mountPath: /keys, readOnly: true}
+            - {name: config, mountPath: /config, readOnly: true}
+      volumes:
+        - name: docs
+          persistentVolumeClaim: {claimName: documents}
+        - name: keys
+          secret: {secretName: lab-demo}
+        - name: config
+          configMap: {name: signing}

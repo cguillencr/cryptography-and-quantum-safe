@@ -2,7 +2,7 @@
 
 Start with the [IBM Redbooks inventory overview](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36) and [questionnaire, Table 2-3](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=37). Use the [skill checklist](../../.bob/skills/quantum-safe-discovery/references/source-map.md) to record coverage of keys, certificates, algorithms, secure storage, access, audit and specialized hardware.
 
-See the [engagement methodology](../../consulting/README.md), [CBOM fundamentals](../../basis/cbom.md), and [tool research catalog](../../labs/quantum_safe/tools-to-explore.md).
+See the [engagement methodology](../../consulting/README.md), [CBOM fundamentals](../../basis/cbom.md), and [tool research catalog](../../tools-evaluations/quantum_safe/tools-to-explore.md).
 
 Use authorized, redacted evidence and stable aliases per environment. Record the source, observation date, owner and outstanding questions for each conclusion.
 
@@ -16,7 +16,7 @@ Use authorized, redacted evidence and stable aliases per environment. Record the
 
 | Synthetic evidence | Supported conclusion | Next step |
 |---|---|---|
-| [signature.py](../../labs/quantum_safe/ibm/explorer/python/signature.py) calls verify with PKCS1v15 and SHA256 on an RSA public key | The source requests RSA signature verification with SHA-256. | Confirm deployed cryptography version, backend, key size and active revision. Review the source with Explorer. |
+| [signature.py](../../tools-evaluations/quantum_safe/ibm/explorer/python/signature.py) calls verify with PKCS1v15 and SHA256 on an RSA public key | The source requests RSA signature verification with SHA-256. | Confirm deployed cryptography version, backend, key size and active revision. Review the source with Explorer. |
 | Issuer documentation declares RSA | External signing is reported. | Ask the vendor about supported options and verifier coexistence. |
 | Diagram includes an internal VPN | Endpoints and algorithms remain open. | Request a redacted profile and owner from operations. |
 | Inventory lists AES-256 | Key protection is unknown. | Ask the custody team for wrapping and recovery dependencies. |

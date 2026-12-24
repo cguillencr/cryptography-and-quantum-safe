@@ -30,7 +30,7 @@ class TestLab(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for i in range(2):
                 m.export(self.s,Path(tmp))
-                for f in (root/'labs/consulting-automation/expected').glob('*'):
+                for f in (root/'tools-evaluations/consulting-automation/expected').glob('*'):
                     if f.suffix!='.json':
                         self.assertEqual(f.read_text(),(Path(tmp)/f.name).read_text())
         self.assertEqual(m.cell(' =1'),"' =1")

@@ -40,7 +40,7 @@
       ],
       "review_status": "partial",
       "priority": "pending",
-      "repository": "labs/quantum_safe/ibm/explorer/python",
+      "repository": "tools-evaluations/quantum_safe/ibm/explorer/python",
       "revision": "demo",
       "language": "Python",
       "compatibility": "confirm support"
@@ -108,7 +108,7 @@
           "question_id": "Q03.01",
           "value": "RSA PKCS#1 v1.5 with SHA-256",
           "evidence_status": "verified",
-          "source_ref": "labs/quantum_safe/ibm/explorer/python/signature.py",
+          "source_ref": "tools-evaluations/quantum_safe/ibm/explorer/python/signature.py",
           "observed_at": "2026-01-01",
           "reviewed": true,
           "reason": "synthetic example"

@@ -27,12 +27,12 @@ def fresh(key, demo):
             s['assets'].append(dict(asset_id=k,name=k,environment='lab',category=t,owner_team=t,
                 source_refs=['demo-2026-01-01'],scope_status='in',exclusion_reason='',criticality='pending',
                 routes=[r],review_status='partial',priority='pending'))
-        s['assets'][0].update(repository='labs/quantum_safe/ibm/explorer/python',revision='demo',language='Python',compatibility='confirm support')
+        s['assets'][0].update(repository='tools-evaluations/quantum_safe/ibm/explorer/python',revision='demo',language='Python',compatibility='confirm support')
         for k,p in [('idp','issuance'),('vpn','transport')]:
             s['dependencies'].append(dict(from_id='api',to_id=k,purpose=p,operator=k,evidence_ref='demo'))
         for k,p,v,e in [('api','verification','RSA PKCS#1 v1.5 with SHA-256','verified'),('idp','signing','RSA','declared'),('vpn','key exchange',None,'unknown')]:
             s['uses'].append(dict(use_id=k,asset_id=k,purpose=p,answers=[dict(question_id='Q03.01',value=v,
-                evidence_status=e,source_ref='labs/quantum_safe/ibm/explorer/python/signature.py' if k=='api' else 'demo-interview',
+                evidence_status=e,source_ref='tools-evaluations/quantum_safe/ibm/explorer/python/signature.py' if k=='api' else 'demo-interview',
                 observed_at='2026-01-01',reviewed=k=='api',reason='synthetic example')]))
         s['actions']=[dict(action_id='A1',asset_id='vpn',gap='Q03.01',next_step='Request redacted profile',owner_team='network',status='open')]
     return s

@@ -23,7 +23,7 @@ Run from the repository root. The signature test generates a temporary in-memory
 ~~~sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r labs/quantum_safe/ibm/explorer/python/requirements.txt
+python -m pip install -r tools-evaluations/quantum_safe/ibm/explorer/python/requirements.txt
 python -m unittest discover -s tests -v
 ~~~
 
