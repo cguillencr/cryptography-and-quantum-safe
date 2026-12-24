@@ -18,6 +18,7 @@ A practical introduction for software engineers and technology consultants prepa
 - [Bitcoin as a case study](#10-bitcoin-as-a-case-study)
 - [Quantum-safe consulting considerations](#11-quantum-safe-consulting-considerations)
 - [References and next steps](#12-references-and-next-steps)
+- [CBOM fundamentals](cbom.md)
 
 ## 1. Security objectives and cryptographic families
 
@@ -350,6 +351,8 @@ The work begins with a cryptographic inventory, not a blanket search-and-replace
 Prioritize using confidentiality lifetime, migration lead time and the potential arrival of cryptographically relevant quantum computing. An attacker could collect encrypted data today and try to decrypt it later (harvest now, decrypt later). Long-lived signatures and trust roots have different integrity and authenticity risks.
 
 Crypto agility means being able to discover, configure, test, replace and retire cryptographic mechanisms without a complete system redesign. Build migration pilots, interoperability testing, rollback plans and evidence-based acceptance criteria. Confirm which regulatory timelines and standards actually apply instead of assuming a universal deadline.
+
+For discovery and inventory interoperability, read [CBOM fundamentals](cbom.md).
 
 ## 12. References and next steps
 
