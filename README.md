@@ -55,7 +55,7 @@ The Crypto Lab uses a fictional document service to test what discovery tools ca
 3. [IBM Quantum Safe Proxy](tools-evaluations/quantum_safe/ibm/proxy/README.md) — examine TLS interoperability and residual exposure.
 4. [CBOMkit and Sonar Cryptography](tools-evaluations/quantum_safe/open-source/cbomkit/README.md) — planned labs for comparing source discovery, containers, CBOM validation, Node.js coverage gaps and QSCM ingestion.
 
-[Tools to explore](tools-evaluations/quantum_safe/tools-to-explore.md) · [Research backlog (issue #1)](https://github.com/cguillencr/ibm-quantum-safe/issues/1) — source scanners, network/TLS/SSH, passive monitoring and further evidence sources.
+[Tools to explore](tools-evaluations/quantum_safe/tools-to-explore.md) · [Research backlog (issue #1)](https://github.com/cguillencr/cryptography-and-quantum-safe/issues/1) — source scanners, network/TLS/SSH, passive monitoring and further evidence sources.
 
 ### Quantum Computing
 
