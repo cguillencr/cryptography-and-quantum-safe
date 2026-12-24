@@ -1,6 +1,6 @@
 # Cryptography Bill of Materials (CBOM)
 
-[Back to fundamentals](README.md) · [CBOMkit lab plan](../labs/quantum_safe/open-source/cbomkit/README.md) · [Consulting methodology](../consulting/README.md)
+[Back to fundamentals](README.md) · [CBOMkit lab plan](../tools-evaluations/quantum_safe/open-source/cbomkit/README.md) · [Consulting methodology](../consulting/README.md)
 
 A CBOM is a machine-readable inventory of discovered cryptographic assets and their relationships. CycloneDX introduced cryptographic assets in version 1.6. CBOM describes findings, not the checklist of what to inspect, and is not an assertion of completeness or compliance.
 

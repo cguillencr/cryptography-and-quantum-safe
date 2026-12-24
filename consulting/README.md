@@ -2,7 +2,7 @@
 
 A reusable, vendor-neutral delivery playbook for individual engagements. This is a proposed working methodology, not an official IBM delivery standard. Adapt phases to agreed scope, client governance and the licensed tools. The initial implementation path can prioritize QSCM/GCM when applicable while discovery, assessment and remediation remain iterative.
 
-[Project workbook template](project-template.md) · [Assessment guidance](../learning/consulting/assessment.md) · [Discovery skill](../.bob/skills/quantum-safe-discovery/README.md) · [Tool research catalog](../labs/quantum_safe/tools-to-explore.md)
+[Project workbook template](project-template.md) · [Assessment guidance](../learning/consulting/assessment.md) · [Discovery skill](../.bob/skills/quantum-safe-discovery/README.md) · [Tool research catalog](../tools-evaluations/quantum_safe/tools-to-explore.md)
 
 ## Engagement lifecycle
 
@@ -44,7 +44,7 @@ Useful indicators: assessed unique in-scope assets / expected in-scope assets (r
 - [NIST NCCoE migration to post-quantum cryptography](https://www.nccoe.nist.gov/projects/migration-post-quantum-cryptography)
 - [CycloneDX CBOM](https://cyclonedx.org/capabilities/cbom/)
 - [IBM Redbooks quantum-safe inventory baseline](https://www.redbooks.ibm.com/redpieces/pdfs/sg248525.pdf#page=36)
-- [QSCM kickoff lab](../labs/quantum_safe/ibm/qscm/README.md)
+- [QSCM kickoff lab](../tools-evaluations/quantum_safe/ibm/qscm/README.md)
 - [Tool exploration backlog](https://github.com/cguillencr/ibm-quantum-safe/issues/1)
 
 Only publish generic templates and synthetic examples here. Keep actual client inventory, configuration, credentials, IP addresses, architecture, vulnerabilities, raw reports, contracts and delivery plans in the authorized project workspace.

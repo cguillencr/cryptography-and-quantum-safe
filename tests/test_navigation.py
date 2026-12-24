@@ -22,7 +22,7 @@ class NavigationTest(unittest.TestCase):
         self.assertIn("Table 2-3", home)
 
     def test_local_links(self):
-        for area in ("learning", "labs", "resources", "tests", ".bob"):
+        for area in ("learning", "labs", "tools-evaluations", "consulting", "basis", "resources", "tests", ".bob"):
             for page in (ROOT / area).rglob("*.md"):
                 self.check_links(page)
         self.check_links(ROOT / "README.md")

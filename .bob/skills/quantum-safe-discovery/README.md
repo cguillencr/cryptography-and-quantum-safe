@@ -6,7 +6,7 @@ Ask “Scope a quantum-safe review for a fictional API” or “Resume the crypt
 
 ## Operations
 
-Set S as shown in the [quick start](../../../labs/consulting-automation/README.md#five-minute-demo). Run python3 "$S" followed by an operation and an ID containing ASCII letters, digits, underscores or hyphens.
+Set S as shown in the [quick start](../../../tools-evaluations/consulting-automation/README.md#five-minute-demo). Run python3 "$S" followed by an operation and an ID containing ASCII letters, digits, underscores or hyphens.
 
 - init case1 creates assessments/case1/state.json and rejects existing IDs. Add --demo for synthetic data.
 - resume case1 displays scope, gaps and next question. Read state.json for details.
@@ -15,7 +15,7 @@ Set S as shown in the [quick start](../../../labs/consulting-automation/README.m
 
 ## Schema v1
 
-See the [complete example](../../../labs/consulting-automation/expected/state.json). Fields are strings unless stated otherwise. Dates use YYYY-MM-DD and updated_at uses UTC ISO format. assessment includes scope, environments and exclusions (the last two are lists), language en by default with legacy es accepted, status active/paused/complete, domains pending/reviewed/excluded with reasons for exclusions, and next_question_id or null. history holds date, ID, previous reference and correction reason.
+See the [complete example](../../../tools-evaluations/consulting-automation/expected/state.json). Fields are strings unless stated otherwise. Dates use YYYY-MM-DD and updated_at uses UTC ISO format. assessment includes scope, environments and exclusions (the last two are lists), language en by default with legacy es accepted, status active/paused/complete, domains pending/reviewed/excluded with reasons for exclusions, and next_question_id or null. history holds date, ID, previous reference and correction reason.
 
 Use a unique asset_id per environment. scope_status is in/excluded. review_status is pending/partial/complete. source_refs and routes are lists. For Explorer include repository, revision, language and compatibility. dependencies links two IDs by purpose. Each use has an answers list. evidence_status accepts verified with reviewed set to true, a date and source, declared, conflicting with multiple sources, unknown with a null value, or not_applicable with a reason. For unknown or conflicting answers add an open action with the question ID in gap and the same asset. Set status to closed after resolution. Mark missing owners as unassigned.
 

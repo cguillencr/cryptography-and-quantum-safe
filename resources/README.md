@@ -9,13 +9,13 @@
 
 ## Bob skill
 
-[Quantum Safe Discovery](../.bob/skills/quantum-safe-discovery/README.md) · [Skill instructions](../.bob/skills/quantum-safe-discovery/SKILL.md) · [Five-minute demo](../labs/consulting-automation/README.md#five-minute-demo)
+[Quantum Safe Discovery](../.bob/skills/quantum-safe-discovery/README.md) · [Skill instructions](../.bob/skills/quantum-safe-discovery/SKILL.md) · [Five-minute demo](../tools-evaluations/consulting-automation/README.md#five-minute-demo)
 
 ## Consulting materials
 
 - [Interview checklist](../.bob/skills/quantum-safe-discovery/references/source-map.md) and [question catalog](../.bob/skills/quantum-safe-discovery/references/questions.json).
-- [Sample outputs](../labs/consulting-automation/expected/summary.md) and [decision template](../labs/quantum_safe/ibm/qscm/README.md#decision-record).
-- [Inventory architecture](../labs/quantum_safe/ibm/qscm/README.md) and [TLS proxy sequence](../labs/quantum_safe/ibm/proxy/README.md).
+- [Sample outputs](../tools-evaluations/consulting-automation/expected/summary.md) and [decision template](../tools-evaluations/quantum_safe/ibm/qscm/README.md#decision-record).
+- [Inventory architecture](../tools-evaluations/quantum_safe/ibm/qscm/README.md) and [TLS proxy sequence](../tools-evaluations/quantum_safe/ibm/proxy/README.md).
 
 ## Glossary
 
