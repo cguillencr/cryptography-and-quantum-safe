@@ -261,22 +261,35 @@ This is a planning matrix, not a universal compliance declaration. Algorithm use
 
 Transport Layer Security (TLS) is a protocol that combines cryptographic mechanisms to protect communications. It is the successor to SSL; the common term SSL certificate usually refers to a certificate used by TLS today.
 
-For a typical certificate-authenticated TLS 1.3 handshake:
+### Follow one HTTPS request through TLS 1.3
 
-1. The client advertises supported parameters and sends a key share.
-2. The server selects compatible parameters and returns its share.
-3. The peers derive handshake keys from a shared secret.
-4. The server presents its certificate chain and proves control of its signing key; the client validates the server identity and transcript.
-5. Finished messages authenticate the handshake transcript, and traffic keys protect application data.
+Suppose a client opens a new HTTP/2 connection to `api.example.com` over TCP. This example uses a full handshake with server authentication, no session resumption and no early data. The algorithm names show one compatible combination.
 
-| TLS function | Example traditional algorithm |
+```mermaid
+sequenceDiagram
+    participant C as API client
+    participant S as api.example.com
+    C->>S: 1. ClientHello with X25519 public share
+    S->>C: 2. ServerHello with X25519 share and selected suite
+    Note over C,S: 3. X25519 shared secret, then HKDF-SHA384 handshake keys
+    S->>C: 4. EncryptedExtensions (h2) and X.509 certificate chain
+    S->>C: 5. CertificateVerify (RSA-PSS with SHA-256)
+    S->>C: 6. Server Finished (HMAC-SHA384)
+    Note over C,S: 7. HKDF-SHA384 derives application traffic keys
+    C->>S: 8. Client Finished (HMAC-SHA384)
+    C->>S: 9. GET /employees protected by AES-256-GCM
+    S->>C: 10. Response protected by AES-256-GCM
+```
+
+| Steps | What happens |
 |---|---|
-| Key establishment | ECDHE (e.g., X25519) |
-| Server authentication | RSA-PSS or ECDSA |
-| Key derivation | HKDF using SHA-256 or SHA-384 |
-| Application traffic confidentiality and integrity | AES-GCM or ChaCha20-Poly1305 |
+| 1–2 | Each peer generates a fresh X25519 key pair and sends its public share. The server selects `TLS_AES_256_GCM_SHA384`. This suite specifies the record cipher and key schedule hash. The key exchange group and signature scheme are negotiated separately. |
+| 3 | Each peer combines its private key with the other public share to obtain the same secret. HKDF uses that secret and the handshake transcript hash to derive separate handshake keys for each direction. AES-256-GCM protects the remaining handshake messages. |
+| 4–5 | The client checks the certificate chain against trusted roots, validity dates, permitted usage and the hostname. It uses the leaf certificate's public key to verify the server's signature over the handshake context. The server keeps its signing key private. |
+| 6–8 | Each Finished message authenticates the transcript so far using a direction-specific finished key. Both peers derive application secrets from the transcript through the server Finished. The client still sends its own Finished under its handshake key. |
+| 9–10 | The client and server use different application keys. AES-GCM encrypts each record and produces a tag that the receiver checks before accepting the data. |
 
-TLS 1.3 cipher-suite names such as TLS_AES_256_GCM_SHA384 specify the AEAD and hash, not the certificate signature algorithm or key establishment group. Inspect those independently.
+**With mutual TLS (mTLS)** the server inserts `CertificateRequest` after EncryptedExtensions. Before step 8, the client sends its certificate and signs the handshake context, for example with ECDSA P-256 and SHA-256. The server verifies the client chain and proof of possession. The API still decides which operations that identity may perform.
 
 ### HTTP protocol stacks
 
@@ -289,18 +302,37 @@ TLS 1.3 cipher-suite names such as TLS_AES_256_GCM_SHA384 specify the AEAD and h
 
 QUIC uses TLS 1.3 for handshake authentication and key establishment, then applies its own packet protection with the derived keys rather than carrying TLS records over UDP. Independent streams reduce cross-stream blocking from packet loss, and connection migration can help when a device changes networks.
 
-HTTP/3 is not inherently quantum safe. TLS 1.3 can still negotiate conventional vulnerable public-key mechanisms.
+### Where ML-KEM fits and why adoption varies
 
-| Component | Traditional example | Conceptual quantum-safe target |
+**Hybrid key exchange is already deployed.** [Cloudflare documents how to check it on live connections](https://developers.cloudflare.com/use-cases/solutions/protect-traffic-post-quantum-encryption/). TLS 1.3 and HTTP/3 alone tell you nothing about which group the peers selected.
+
+[ML-KEM (NIST FIPS 203)](https://csrc.nist.gov/pubs/fips/203/final) is a key encapsulation mechanism designed to establish a shared secret even in the presence of a future quantum adversary. It runs on conventional hardware. In the hybrid group `X25519MLKEM768`, only the key establishment part of the example needs to change.
+
+1. **ClientHello** carries an ephemeral ML-KEM-768 encapsulation key alongside the X25519 public share. The client keeps the decapsulation key private.
+2. **ServerHello** carries the server's X25519 share and the ciphertext produced when the server encapsulates a secret using the client's ML-KEM key.
+3. **Key derivation** starts once the client decapsulates that ciphertext. Both peers feed the combined ML-KEM and X25519 secrets into the TLS key schedule. AES-GCM still protects the HTTP data.
+
+This helps protect information recorded today that must remain confidential for years. The RSA-PSS signature at step 5 remains classical. Post-quantum authentication requires separate support across clients, servers and certificate authorities, including client certificates for mTLS.
+
+**Why might a connection still use X25519 alone?** Both endpoints need a compatible group enabled. Older TLS libraries, gateway policies and devices that mishandle larger handshake messages can delay adoption. If policy permits classical groups, peers may select one. If policy requires a hybrid group and there is no common group, the handshake fails.
+
+**Assessment example.** A browser may negotiate `X25519MLKEM768` with a gateway while the gateway negotiates `X25519` with the API. Record the negotiated group, signature scheme and cipher suite for each TLS connection separately. Distinguish observed use from configured support.
+
+### Managing keys throughout their lifetime
+
+| Material | Who manages it | Recommended practice |
 |---|---|---|
-| HTTP | HTTP/3 | HTTP/3 |
-| Transport | QUIC | QUIC |
-| Handshake | TLS 1.3 | TLS 1.3 |
-| Key establishment | X25519 | ML-KEM or a supported hybrid such as X25519 + ML-KEM-768 |
-| Authentication | Classical RSA/ECDSA certificates | PQC-capable authentication and certificate ecosystem |
-| Traffic protection | AES-256-GCM | AES-256-GCM |
+| Server and mTLS client signing keys | Service owner and PKI team | Generate a separate key per identity and environment. Prefer a non-exportable key in an HSM or compatible managed signing service. Otherwise restrict access to the workload through a secret manager. Keep private keys out of Git, images and logs. |
+| Certificates and trust anchors | PKI and platform teams | Distribute public certificates through controlled channels. Protect trust stores against unauthorized changes. Automate renewal, alert before expiry and verify that every instance serves the replacement. Plan overlapping trust when changing CAs. |
+| Ephemeral X25519 and ML-KEM private keys | TLS library | Generate fresh keys for each full exchange using secure randomness. Discard them after use. Never persist them as service credentials. |
+| Handshake and application secrets | TLS or QUIC implementation | Keep secrets in memory and disable production key logging. Let the stack manage directional keys, unique nonces, usage limits and key updates. QUIC has its own key update mechanism. |
+| Session ticket protection keys, where used | TLS termination platform | Limit sharing to the intended resumption domain, rotate keys automatically and retire old keys according to ticket lifetime. |
 
-Hybrid key establishment addresses confidentiality at the key-exchange layer, but does not automatically replace classical authentication. Confirm interoperable groups, signature schemes, trust chains, library versions, middleboxes and client/server support before deployment.
+**If a signing key is exposed**, restrict access immediately, generate a new key pair, obtain and deploy a replacement certificate, revoke the affected certificate and confirm removal of the old key from every instance. Review access logs and assess whether related session credentials also need invalidation. Renewing a certificate with the exposed key leaves the problem in place.
+
+For an inventory or CBOM, capture the key identifier, purpose, owner, algorithm, storage location reference and rotation policy. Keep secret values out of the inventory.
+
+Further reading: [TLS 1.3 handshake and key schedule](https://www.rfc-editor.org/rfc/rfc8446.html#section-7.1) · [Using TLS to secure QUIC](https://www.rfc-editor.org/rfc/rfc9001.html) · [OWASP key management guidance](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html)
 
 ## 10. Bitcoin as a case study
 
